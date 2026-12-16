@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi"><head><meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline' https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js https://www.gstatic.com/antigravity/libs/tailwindcss/3.4.17/tailwindcss.min.js; frame-src 'none'; object-src 'none'"><script>(function(){var MAX_BLOBS=16,blobOrder=[],blobMap=typeof Map==="function"?new Map():null;var EXT_MIMES=[[".csv","text/csv"],[".tsv","text/tab-separated-values"],[".json","application/json"],[".txt","text/plain"],[".md","text/markdown"],[".svg","image/svg+xml"]];var winUrl=window.URL;var sched=typeof window.setTimeout==="function"?window.setTimeout.bind(window):setTimeout;if(blobMap&&winUrl&&typeof winUrl.createObjectURL==="function"){var origCreate=winUrl.createObjectURL;winUrl.createObjectURL=function(obj){var u=origCreate.apply(this,arguments);try{if(typeof u==="string"&&obj instanceof Blob){if(!blobMap.has(u)){blobOrder.push(u);while(blobOrder.length>MAX_BLOBS){var old=blobOrder.shift();if(old)blobMap.delete(old);}}blobMap.set(u,obj);}}catch(e){}return u;};if(typeof winUrl.revokeObjectURL==="function"){var origRevoke=winUrl.revokeObjectURL;winUrl.revokeObjectURL=function(u){if(typeof u==="string"){sched(function(){try{blobMap.delete(u);var idx=blobOrder.indexOf(u);if(idx!==-1)blobOrder.splice(idx,1);}catch(e){}},0);}return origRevoke.apply(this,arguments);};}}function hasUserActivation(){var ua=window.navigator&&window.navigator.userActivation;return Boolean(ua&&ua.isActive);}function inferMime(fileName){var low=String(fileName||"").trim().toLowerCase();for(var i=0;i<EXT_MIMES.length;i++){var e=EXT_MIMES[i][0];if(low.length>e.length&&low.slice(-e.length)===e)return EXT_MIMES[i][1];}return "";}function postDataUrl(dataUrl,fileName){if(typeof dataUrl!=="string"||dataUrl.slice(0,5).toLowerCase()!=="data:")return;window.parent.postMessage({type:"DOWNLOAD",dataUrl:dataUrl,fileName:fileName||""},"*");}function sendBlob(blob,fileName){if(!(blob instanceof Blob)||typeof FileReader!=="function")return;var bt=String(blob.type||"").trim().toLowerCase();if(!bt||bt==="application/octet-stream"){var inf=inferMime(fileName);if(inf){try{blob=new Blob([blob],{type:inf});}catch(e){}}}var reader=new FileReader();reader.onload=function(){if(typeof reader.result==="string")postDataUrl(reader.result,fileName);};try{reader.readAsDataURL(blob);}catch(e){}}function isDownloadAnchor(el){if(!el||el.nodeType!==1||typeof el.hasAttribute!=="function")return false;var tag=String(el.localName||el.tagName||"").toLowerCase();return (tag==="a"||tag==="area")&&el.hasAttribute("download");}function forwardAnchor(el){if(!isDownloadAnchor(el)||!hasUserActivation())return false;var rawHref=(el.getAttribute("href")||"").trim();if(!rawHref)return false;var scheme=rawHref.slice(0,5).toLowerCase();var fileName=el.getAttribute("download")||"";if(scheme==="data:"){postDataUrl(rawHref,fileName);return true;}if(scheme==="blob:"){var tracked=blobMap?blobMap.get(rawHref):null;if(tracked){sendBlob(tracked,fileName);return true;}if(typeof fetch==="function"){fetch(rawHref).then(function(r){return r.blob();}).then(function(b){sendBlob(b,fileName);}).catch(function(){});return true;}}return false;}function wrapClick(proto){if(!proto||typeof proto.click!=="function")return;var origClick=proto.click;proto.click=function(){if(forwardAnchor(this))return;return origClick.apply(this,arguments);};}var htmlProto=window.HTMLElement&&window.HTMLElement.prototype;var anchorProto=window.HTMLAnchorElement&&window.HTMLAnchorElement.prototype;wrapClick(htmlProto);if(anchorProto&&Object.prototype.hasOwnProperty.call(anchorProto,"click")){wrapClick(anchorProto);}document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var path=typeof e.composedPath==="function"?e.composedPath():null;var link=null;if(path&&path.length){for(var i=0;i<path.length;i++){if(isDownloadAnchor(path[i])){link=path[i];break;}}}else{var n=e.target;while(n){if(isDownloadAnchor(n)){link=n;break;}n=n.parentElement||n.parentNode||null;}}if(link&&forwardAnchor(link)){e.preventDefault();}},true);})();</script><script>(function(){var h=document.head;if(!h||h.querySelector('link[data-host-fonts]'))return;var l=document.createElement('link');l.rel='stylesheet';l.setAttribute('data-host-fonts','');l.href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap";h.appendChild(l);})();</script><link rel="stylesheet" data-host-fonts="" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&amp;family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&amp;family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap"><script>(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();document.addEventListener('DOMContentLoaded',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});window.addEventListener('load',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});</script></head><body class="arcade-cabinet" id="arcadeRoot">
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🎄 Máy Gachapon Noel Candy Crush — Bộ Sưu Tập Tháng &amp; 21 Nhân Vật 🍬</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style id="appCustomStyles">
+    :root {
+      --vi-font: "Be Vietnam Pro", "Segoe UI", "SF Pro Rounded", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Noto Sans", "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body, button, input, select, textarea, svg text {
+      font-family: var(--vi-font);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #062b1f;
+      color: #fffbeb;
+      user-select: none;
+    }
+
+    /* ==================== FULL-VIEWPORT PIXEL ARCADE CABINET ==================== */
+    .arcade-cabinet {
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background-color: #0b3d28;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 16px, transparent 16px, transparent 32px),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 16px, transparent 16px, transparent 32px);
+      image-rendering: pixelated;
+    }
+
+    .drag-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+      padding: 2px;
+    }
+    .drag-strip::-webkit-scrollbar { display: none; }
+    .drag-strip.dragging { cursor: grabbing; scroll-behavior: auto; }
+
+    .cabinet-marquee {
+      background: linear-gradient(180deg, #b91c1c 0%, #dc2626 42%, #991b1b 100%);
+      border-bottom: 4px solid #facc15;
+      box-shadow:
+        0 6px 22px rgba(0, 0, 0, 0.45),
+        inset 0 2px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -3px 0 rgba(127, 29, 29, 0.7);
+      position: relative;
+      z-index: 25;
+    }
+
+    .cabinet-glass-window {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      border-left: 8px solid #991b1b;
+      border-right: 8px solid #991b1b;
+      box-shadow:
+        inset 0 0 42px rgba(0, 0, 0, 0.42),
+        inset 3px 0 0 #facc15,
+        inset -3px 0 0 #facc15;
+    }
+
+    .cabinet-console-deck {
+      background: linear-gradient(180deg, #dc2626 0%, #b91c1c 30%, #7f1d1d 100%);
+      border-top: 5px solid #facc15;
+      box-shadow:
+        0 -10px 28px rgba(0, 0, 0, 0.55),
+        inset 0 4px 10px rgba(255, 255, 255, 0.25);
+      position: relative;
+      z-index: 25;
+    }
+
+    .cabinet-console-deck::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 7px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #dc2626 0px, #dc2626 11px,
+        #ffffff 11px, #ffffff 22px
+      );
+      opacity: 0.92;
+    }
+
+    /* ==================== GLOSSY CANDY CRUSH BUTTONS ==================== */
+    .jelly-btn {
+      position: relative;
+      overflow: hidden;
+      border-radius: 9999px;
+      border: 2.5px solid rgba(255, 255, 255, 0.92);
+      transition: transform 0.14s cubic-bezier(.34,1.56,.64,1), filter 0.15s ease, box-shadow 0.15s ease;
+    }
+    .jelly-btn::before {
+      content: "";
+      position: absolute;
+      top: 3px; left: 7%; right: 7%; height: 42%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.06));
+      pointer-events: none;
+    }
+    .jelly-btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.025); filter: brightness(1.07); }
+    .jelly-btn:active:not(:disabled) { transform: translateY(2px) scale(0.96); }
+    .jelly-btn:disabled { opacity: 0.55; cursor: not-allowed; filter: grayscale(0.25); }
+
+    .jelly-gold {
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 44%, #ea580c 100%);
+      color: #5c1607;
+      box-shadow: 0 6px 0 #9a3412, 0 12px 24px rgba(0, 0, 0, 0.45), 0 0 22px rgba(250, 204, 21, 0.45);
+    }
+    .jelly-green {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 52%, #14532d 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #052e16, 0 10px 18px rgba(0, 0, 0, 0.38);
+    }
+    .jelly-red {
+      background: linear-gradient(180deg, #ff7878 0%, #dc2626 52%, #991b1b 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #450a0a, 0 10px 18px rgba(0, 0, 0, 0.38);
+    }
+    .jelly-purple {
+      background: linear-gradient(180deg, #e879f9 0%, #9333ea 52%, #581c87 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #3b0764, 0 10px 18px rgba(0, 0, 0, 0.38);
+    }
+    .jelly-blue {
+      background: linear-gradient(180deg, #60a5fa 0%, #2563eb 52%, #1e3a8a 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #172554, 0 10px 18px rgba(0, 0, 0, 0.38);
+    }
+
+    .console-plate {
+      background: linear-gradient(180deg, rgba(255, 251, 235, 0.96), rgba(254, 243, 199, 0.94));
+      border: 2.5px solid #fde047;
+      box-shadow: inset 0 2px 5px rgba(255,255,255,0.9), 0 5px 14px rgba(0,0,0,0.32);
+      color: #7c2d12;
+    }
+
+    .preset-chip {
+      border-radius: 9999px;
+      border: 2px solid #fbbf24;
+      background: #ffffff;
+      color: #991b1b;
+      transition: all 0.14s ease;
+    }
+    .preset-chip:hover { background: #fef3c7; transform: translateY(-1px); }
+    .preset-chip.active {
+      background: linear-gradient(180deg, #ef4444, #b91c1c);
+      color: #ffffff;
+      border-color: #fde047;
+      box-shadow: 0 3px 8px rgba(185, 28, 28, 0.4);
+    }
+
+    .candy-modal-panel {
+      background: linear-gradient(180deg, #fffdf5 0%, #fef9e7 100%);
+      border: 4px solid #facc15;
+      color: #3f1d0b;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 2px 0 rgba(255,255,255,0.95);
+    }
+
+    /* ==================== CLOSE-UP DOME & ANIMATIONS ==================== */
+    #domeCameraWrap {
+      transition: transform 0.85s cubic-bezier(.22,1.15,.36,1);
+      transform-origin: center center;
+    }
+    #domeCameraWrap.dome-zoom-in {
+      transform: scale(1.08);
+    }
+
+    @keyframes fairyTwinkle {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+      50% { opacity: 0.45; filter: drop-shadow(0 0 2px currentColor); }
+    }
+    .fairy-bulb { animation: fairyTwinkle 1.6s ease-in-out infinite; }
+
+    @keyframes ornamentSwing {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    .ornament-swing { animation: ornamentSwing 3.5s ease-in-out infinite; }
+
+    /* Character Orbiting Aura Effects (Always stays outside character, never obscures face/body!) */
+    @keyframes auraOrbitCW {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes auraOrbitCCW {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(-360deg); }
+    }
+    @keyframes auraTwinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.62; transform: scale(0.84); }
+    }
+    .aura-orbit-cw {
+      transform-origin: 0px 0px;
+      animation: auraOrbitCW 11s linear infinite;
+    }
+    .aura-orbit-ccw {
+      transform-origin: 0px 0px;
+      animation: auraOrbitCCW 11s linear infinite;
+    }
+    .aura-twinkle {
+      transform-origin: 0px 0px;
+      animation: auraTwinkle 2.1s ease-in-out infinite;
+    }
+
+    @keyframes cabinetShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-4px, -2px) rotate(-0.45deg); }
+      30% { transform: translate(4px, 2px) rotate(0.45deg); }
+      45% { transform: translate(-5px, 1px) rotate(-0.35deg); }
+      60% { transform: translate(5px, -2px) rotate(0.35deg); }
+      80% { transform: translate(-2px, 1px) rotate(-0.2deg); }
+    }
+    .cabinet-shaking { animation: cabinetShake 0.56s ease-in-out infinite; }
+
+    @keyframes screenBump {
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.018); }
+      70% { transform: scale(0.994); }
+    }
+    .screen-bump { animation: screenBump 0.48s ease-out; }
+
+    @keyframes suspenseWobble {
+      0%, 100% { transform: rotate(-5deg) scale(1); }
+      25% { transform: rotate(6deg) scale(1.06); }
+      50% { transform: rotate(-7deg) scale(1.1); }
+      75% { transform: rotate(6deg) scale(1.06); }
+    }
+    .suspense-wobble { animation: suspenseWobble 0.72s ease-in-out infinite; }
+
+    @keyframes peekPop {
+      0% { transform: scale(0.32) translateY(34px); opacity: 0; }
+      68% { transform: scale(1.08) translateY(-6px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .peek-pop { animation: peekPop 0.78s cubic-bezier(.34,1.46,.64,1) forwards; }
+
+    @keyframes transformFlash {
+      0% { transform: scale(0.96) rotate(0deg); filter: brightness(1); }
+      30% { transform: scale(1.32) rotate(14deg); filter: brightness(2.4) drop-shadow(0 0 36px #fde047); }
+      65% { transform: scale(0.88) rotate(-12deg); filter: brightness(2.6) drop-shadow(0 0 42px #f472b6); }
+      100% { transform: scale(1.18) rotate(0deg); filter: brightness(1.25) drop-shadow(0 0 28px #facc15); }
+    }
+    .transform-flash { animation: transformFlash 1.35s cubic-bezier(.34,1.38,.64,1) forwards; }
+
+    @keyframes comboBannerPop {
+      0% { transform: translate(-50%, -50%) scale(0.28) rotate(-8deg); opacity: 0; }
+      18% { transform: translate(-50%, -50%) scale(1.16) rotate(2deg); opacity: 1; }
+      35% { transform: translate(-50%, -50%) scale(1) rotate(-1deg); opacity: 1; }
+      84% { transform: translate(-50%, -58%) scale(1.03) rotate(0deg); opacity: 1; }
+      100% { transform: translate(-50%, -82%) scale(1.2) rotate(1deg); opacity: 0; }
+    }
+    .combo-banner-anim { animation: comboBannerPop 2.4s cubic-bezier(.22,1.2,.36,1) forwards; }
+
+    @keyframes cardPop {
+      0% { transform: scale(0.45) translateY(28px); opacity: 0; }
+      68% { transform: scale(1.04) translateY(-4px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .card-pop { animation: cardPop 0.68s cubic-bezier(.34,1.46,.64,1) forwards; }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .sunburst-rays {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(254, 240, 138, 0.56) 0deg 14deg,
+        rgba(255, 255, 255, 0) 14deg 28deg
+      );
+      animation: spinSlow 11s linear infinite;
+    }
+
+    @keyframes vortexSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vortex-active {
+      animation: vortexSpin 1.1s linear infinite;
+      transform-origin: 320px 218px;
+    }
+
+    @keyframes sparkleFloat {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.9; }
+      50% { transform: translateY(-5px) scale(1.15); opacity: 1; }
+    }
+    .sparkle-float { animation: sparkleFloat 2.2s ease-in-out infinite; }
+
+    @keyframes petFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .pet-float { animation: petFloat 2.4s ease-in-out infinite; }
+
+    @keyframes shimmerBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .ssr-card-bg {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef08a 26%, #ffd1dc 52%, #bbf7d0 78%, #fef08a 100%);
+      background-size: 260% 260%;
+      animation: shimmerBg 3.2s ease infinite;
+    }
+    .rare-col-card-bg {
+      background: linear-gradient(135deg, #fdf4ff 0%, #f5d0fe 28%, #fde68a 58%, #bae6fd 84%, #f5d0fe 100%);
+      background-size: 260% 260%;
+      animation: shimmerBg 3.5s ease infinite;
+    }
+    .lucky2x-card-bg {
+      background: linear-gradient(135deg, #ecfdf5 0%, #fef08a 30%, #86efac 62%, #fde047 100%);
+      background-size: 240% 240%;
+      animation: shimmerBg 2.8s ease infinite;
+    }
+    .thief-card-bg {
+      background: linear-gradient(135deg, #2e1065 0%, #4c1d95 45%, #7f1d1d 100%);
+      color: #fef2f2;
+    }
+    .police-card-bg {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 45%, #fee2e2 100%);
+    }
+    .swap-card-bg {
+      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 45%, #fae8ff 100%);
+    }
+
+    .room-wallpaper {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 24px, transparent 24px, transparent 48px),
+        linear-gradient(180deg, #14532d 0%, #166534 55%, #7c2d12 55%, #9a3412 100%);
+    }
+
+    .tab-pill {
+      border-radius: 9999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 2px solid #fde68a;
+      background: #ffffff;
+      color: #991b1b;
+      transition: all 0.14s ease;
+      cursor: pointer;
+    }
+    .tab-pill.active {
+      background: linear-gradient(180deg, #ef4444, #b91c1c);
+      color: #ffffff;
+      border-color: #facc15;
+      box-shadow: 0 3px 10px rgba(185, 28, 28, 0.35);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(234, 179, 8, 0.65); border-radius: 999px; }
+  </style>
+
+
+
+  <!-- FULL-SCREEN CANDY CRUSH EXPLOSIVE FX LAYER -->
+  <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- CANDY CRUSH COMBO CALLOUT ("SWEET!", "SUGAR CRUSH!", "LUCKY x2!") -->
+  <div id="comboCallout" class="fixed left-1/2 top-[34%] z-50 pointer-events-none hidden text-center">
+    <div id="comboText" class="text-4xl sm:text-6xl font-bold tracking-tight whitespace-nowrap" style="text-shadow: 0 4px 0 #7f1d1d, 0 8px 24px rgba(0,0,0,0.6), 0 0 22px rgba(253,224,71,0.95);">
+      SWEET!
+    </div>
+    <div id="comboSub" class="text-xs sm:text-sm font-bold text-amber-100 mt-1 px-4 py-1 rounded-full bg-red-900/85 border border-amber-300 inline-block shadow-lg"></div>
+  </div>
+
+  <!-- ==================== 1. TOP ARCADE CABINET MARQUEE ============
