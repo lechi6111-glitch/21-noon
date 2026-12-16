@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="dark" lang="vi"><head><meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline' https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js https://www.gstatic.com/antigravity/libs/tailwindcss/3.4.17/tailwindcss.min.js; frame-src 'none'; object-src 'none'"><script>(function(){var MAX_BLOBS=16,blobOrder=[],blobMap=typeof Map==="function"?new Map():null;var EXT_MIMES=[[".csv","text/csv"],[".tsv","text/tab-separated-values"],[".json","application/json"],[".txt","text/plain"],[".md","text/markdown"],[".svg","image/svg+xml"]];var winUrl=window.URL;var sched=typeof window.setTimeout==="function"?window.setTimeout.bind(window):setTimeout;if(blobMap&&winUrl&&typeof winUrl.createObjectURL==="function"){var origCreate=winUrl.createObjectURL;winUrl.createObjectURL=function(obj){var u=origCreate.apply(this,arguments);try{if(typeof u==="string"&&obj instanceof Blob){if(!blobMap.has(u)){blobOrder.push(u);while(blobOrder.length>MAX_BLOBS){var old=blobOrder.shift();if(old)blobMap.delete(old);}}blobMap.set(u,obj);}}catch(e){}return u;};if(typeof winUrl.revokeObjectURL==="function"){var origRevoke=winUrl.revokeObjectURL;winUrl.revokeObjectURL=function(u){if(typeof u==="string"){sched(function(){try{blobMap.delete(u);var idx=blobOrder.indexOf(u);if(idx!==-1)blobOrder.splice(idx,1);}catch(e){}},0);}return origRevoke.apply(this,arguments);};}}function hasUserActivation(){var ua=window.navigator&&window.navigator.userActivation;return Boolean(ua&&ua.isActive);}function inferMime(fileName){var low=String(fileName||"").trim().toLowerCase();for(var i=0;i<EXT_MIMES.length;i++){var e=EXT_MIMES[i][0];if(low.length>e.length&&low.slice(-e.length)===e)return EXT_MIMES[i][1];}return "";}function postDataUrl(dataUrl,fileName){if(typeof dataUrl!=="string"||dataUrl.slice(0,5).toLowerCase()!=="data:")return;window.parent.postMessage({type:"DOWNLOAD",dataUrl:dataUrl,fileName:fileName||""},"*");}function sendBlob(blob,fileName){if(!(blob instanceof Blob)||typeof FileReader!=="function")return;var bt=String(blob.type||"").trim().toLowerCase();if(!bt||bt==="application/octet-stream"){var inf=inferMime(fileName);if(inf){try{blob=new Blob([blob],{type:inf});}catch(e){}}}var reader=new FileReader();reader.onload=function(){if(typeof reader.result==="string")postDataUrl(reader.result,fileName);};try{reader.readAsDataURL(blob);}catch(e){}}function isDownloadAnchor(el){if(!el||el.nodeType!==1||typeof el.hasAttribute!=="function")return false;var tag=String(el.localName||el.tagName||"").toLowerCase();return (tag==="a"||tag==="area")&&el.hasAttribute("download");}function forwardAnchor(el){if(!isDownloadAnchor(el)||!hasUserActivation())return false;var rawHref=(el.getAttribute("href")||"").trim();if(!rawHref)return false;var scheme=rawHref.slice(0,5).toLowerCase();var fileName=el.getAttribute("download")||"";if(scheme==="data:"){postDataUrl(rawHref,fileName);return true;}if(scheme==="blob:"){var tracked=blobMap?blobMap.get(rawHref):null;if(tracked){sendBlob(tracked,fileName);return true;}if(typeof fetch==="function"){fetch(rawHref).then(function(r){return r.blob();}).then(function(b){sendBlob(b,fileName);}).catch(function(){});return true;}}return false;}function wrapClick(proto){if(!proto||typeof proto.click!=="function")return;var origClick=proto.click;proto.click=function(){if(forwardAnchor(this))return;return origClick.apply(this,arguments);};}var htmlProto=window.HTMLElement&&window.HTMLElement.prototype;var anchorProto=window.HTMLAnchorElement&&window.HTMLAnchorElement.prototype;wrapClick(htmlProto);if(anchorProto&&Object.prototype.hasOwnProperty.call(anchorProto,"click")){wrapClick(anchorProto);}document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var path=typeof e.composedPath==="function"?e.composedPath():null;var link=null;if(path&&path.length){for(var i=0;i<path.length;i++){if(isDownloadAnchor(path[i])){link=path[i];break;}}}else{var n=e.target;while(n){if(isDownloadAnchor(n)){link=n;break;}n=n.parentElement||n.parentNode||null;}}if(link&&forwardAnchor(link)){e.preventDefault();}},true);})();</script><script>(function(){var h=document.head;if(!h||h.querySelector('link[data-host-fonts]'))return;var l=document.createElement('link');l.rel='stylesheet';l.setAttribute('data-host-fonts','');l.href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap";h.appendChild(l);})();</script><link rel="stylesheet" data-host-fonts="" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&amp;family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&amp;family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap"><script>(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();document.addEventListener('DOMContentLoaded',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});window.addEventListener('load',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});</script></head><body class="arcade-cabinet" id="arcadeRoot">
+<html lang="vi"><head><script>(function(){var MAX_BLOBS=16,blobOrder=[],blobMap=typeof Map==="function"?new Map():null;var EXT_MIMES=[[".csv","text/csv"],[".tsv","text/tab-separated-values"],[".json","application/json"],[".txt","text/plain"],[".md","text/markdown"],[".svg","image/svg+xml"]];var winUrl=window.URL;var sched=typeof window.setTimeout==="function"?window.setTimeout.bind(window):setTimeout;if(blobMap&&winUrl&&typeof winUrl.createObjectURL==="function"){var origCreate=winUrl.createObjectURL;winUrl.createObjectURL=function(obj){var u=origCreate.apply(this,arguments);try{if(typeof u==="string"&&obj instanceof Blob){if(!blobMap.has(u)){blobOrder.push(u);while(blobOrder.length>MAX_BLOBS){var old=blobOrder.shift();if(old)blobMap.delete(old);}}blobMap.set(u,obj);}}catch(e){}return u;};if(typeof winUrl.revokeObjectURL==="function"){var origRevoke=winUrl.revokeObjectURL;winUrl.revokeObjectURL=function(u){if(typeof u==="string"){sched(function(){try{blobMap.delete(u);var idx=blobOrder.indexOf(u);if(idx!==-1)blobOrder.splice(idx,1);}catch(e){}},0);}return origRevoke.apply(this,arguments);};}}function hasUserActivation(){var ua=window.navigator&&window.navigator.userActivation;return Boolean(ua&&ua.isActive);}function inferMime(fileName){var low=String(fileName||"").trim().toLowerCase();for(var i=0;i<EXT_MIMES.length;i++){var e=EXT_MIMES[i][0];if(low.length>e.length&&low.slice(-e.length)===e)return EXT_MIMES[i][1];}return "";}function postDataUrl(dataUrl,fileName){if(typeof dataUrl!=="string"||dataUrl.slice(0,5).toLowerCase()!=="data:")return;window.parent.postMessage({type:"DOWNLOAD",dataUrl:dataUrl,fileName:fileName||""},"*");}function sendBlob(blob,fileName){if(!(blob instanceof Blob)||typeof FileReader!=="function")return;var bt=String(blob.type||"").trim().toLowerCase();if(!bt||bt==="application/octet-stream"){var inf=inferMime(fileName);if(inf){try{blob=new Blob([blob],{type:inf});}catch(e){}}}var reader=new FileReader();reader.onload=function(){if(typeof reader.result==="string")postDataUrl(reader.result,fileName);};try{reader.readAsDataURL(blob);}catch(e){}}function isDownloadAnchor(el){if(!el||el.nodeType!==1||typeof el.hasAttribute!=="function")return false;var tag=String(el.localName||el.tagName||"").toLowerCase();return (tag==="a"||tag==="area")&&el.hasAttribute("download");}function forwardAnchor(el){if(!isDownloadAnchor(el)||!hasUserActivation())return false;var rawHref=(el.getAttribute("href")||"").trim();if(!rawHref)return false;var scheme=rawHref.slice(0,5).toLowerCase();var fileName=el.getAttribute("download")||"";if(scheme==="data:"){postDataUrl(rawHref,fileName);return true;}if(scheme==="blob:"){var tracked=blobMap?blobMap.get(rawHref):null;if(tracked){sendBlob(tracked,fileName);return true;}if(typeof fetch==="function"){fetch(rawHref).then(function(r){return r.blob();}).then(function(b){sendBlob(b,fileName);}).catch(function(){});return true;}}return false;}function wrapClick(proto){if(!proto||typeof proto.click!=="function")return;var origClick=proto.click;proto.click=function(){if(forwardAnchor(this))return;return origClick.apply(this,arguments);};}var htmlProto=window.HTMLElement&&window.HTMLElement.prototype;var anchorProto=window.HTMLAnchorElement&&window.HTMLAnchorElement.prototype;wrapClick(htmlProto);if(anchorProto&&Object.prototype.hasOwnProperty.call(anchorProto,"click")){wrapClick(anchorProto);}document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var path=typeof e.composedPath==="function"?e.composedPath():null;var link=null;if(path&&path.length){for(var i=0;i<path.length;i++){if(isDownloadAnchor(path[i])){link=path[i];break;}}}else{var n=e.target;while(n){if(isDownloadAnchor(n)){link=n;break;}n=n.parentElement||n.parentNode||null;}}if(link&&forwardAnchor(link)){e.preventDefault();}},true);})();</script><script>(function(){var h=document.head;if(!h||h.querySelector('link[data-host-fonts]'))return;var l=document.createElement('link');l.rel='stylesheet';l.setAttribute('data-host-fonts','');l.href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap";h.appendChild(l);})();</script><link rel="stylesheet" data-host-fonts="" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&amp;family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&amp;family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap"><script>(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();document.addEventListener('DOMContentLoaded',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});window.addEventListener('load',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});</script></head><body class="arcade-cabinet" id="arcadeRoot">
 
 
   <meta charset="UTF-8">
@@ -419,13 +419,19 @@
       <div id="marqueeStockStrip" class="flex items-center gap-2 text-[11px] font-bold text-amber-50/95 mt-0.5 tabular-nums"></div>
     </div>
 
-    <!-- Right: Lucky x2 Active Badge + Cloud/Auto-Save + Reset + Sound -->
+    <!-- Right: Lucky x2 Active Badge + Games Hub + Admin PIN 431 + Cloud + Reset + Sound -->
     <div class="flex items-center gap-1.5 shrink-0">
       <span id="headerLucky2xBadge" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-full bg-gradient-to-r from-emerald-400 to-yellow-300 text-emerald-950 border-2 border-white shadow animate-pulse">
         🍀 ×2 QUÀ!
       </span>
       <button id="btnMonthBadgeMobile" type="button" class="lg:hidden text-[11px] font-bold px-2 py-1 rounded-full bg-amber-200 text-red-950 border border-white shadow cursor-pointer">
         ✨ T12
+      </button>
+      <button id="btnOpenGamesHub" type="button" title="Chuyển nhanh giữa các trò chơi trong cùng 1 web" class="bg-gradient-to-r from-emerald-100 to-teal-100 hover:from-emerald-200 hover:to-teal-200 text-emerald-950 rounded-full px-2.5 py-1.5 text-xs font-bold border-2 border-emerald-400 shadow flex items-center gap-1 cursor-pointer active:scale-95 transition">
+        <span>🎮</span><span class="hidden sm:inline">Trò Chơi</span>
+      </button>
+      <button id="btnOpenAdmin" type="button" title="Chủ Phòng / Admin (Mã PIN 431)" class="bg-gradient-to-r from-amber-200 to-yellow-100 hover:from-amber-300 hover:to-yellow-200 text-red-950 rounded-full px-2.5 py-1.5 text-xs font-bold border-2 border-amber-400 shadow flex items-center gap-1 cursor-pointer active:scale-95 transition">
+        <span>👑</span><span class="hidden sm:inline">Admin</span>
       </button>
       <button id="btnOpenCloud" type="button" title="Lưu tự động trực tuyến &amp; Tách thành Web riêng" class="bg-white/95 hover:bg-sky-50 text-sky-900 rounded-full px-2.5 py-1.5 text-xs font-bold border-2 border-amber-300 shadow flex items-center gap-1.5 cursor-pointer active:scale-95 transition">
         <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
@@ -1098,13 +1104,208 @@
     </div>
   </div>
 
-  <script id="bakedSeedScript">window.__BAKED_NOEL_STATE__={"dayKey":"2026-12-16","dayOffset":0,"monthOffset":0,"stock":{"SSR":{"remaining":1,"depletedDay":null},"R":{"remaining":5,"depletedDay":null},"MILKTEA":{"remaining":6,"depletedDay":null},"FRUIT":{"remaining":10,"depletedDay":null}},"globalTotalPulls":0,"players":[{"id":"p_1797427022144_0_7075","name":"Bé Bông","gender":"girl","hairStyle":"pigtails","hairColor":"#78350f","face":"sparkle","outfit":"santa","totalPulls":0,"roomFood":{},"claimedFood":{},"wardrobe":{},"equipped":{"head":null,"face":null,"outfit":null,"pet":null,"aura":null},"roomDecor":[],"stolenFood":{},"powerCards":[],"activeLucky2x":false},{"id":"p_1797427022144_1_7392","name":"Minh Khôi","gender":"boy","hairStyle":"short","hairColor":"#2d1b18","face":"happy","outfit":"school","totalPulls":0,"roomFood":{},"claimedFood":{},"wardrobe":{},"equipped":{"head":null,"face":null,"outfit":null,"pet":null,"aura":null},"roomDecor":[],"stolenFood":{},"powerCards":[],"activeLucky2x":false},{"id":"p_1797427022144_2_9680","name":"Thỏ Ngọc","gender":"girl","hairStyle":"long","hairColor":"#ec4899","face":"cat","outfit":"event","totalPulls":0,"roomFood":{},"claimedFood":{},"wardrobe":{},"equipped":{"head":null,"face":null,"outfit":null,"pet":null,"aura":null},"roomDecor":[],"stolenFood":{},"powerCards":[],"activeLucky2x":false}],"activePlayerId":"p_1797427022144_0_7075","history":[],"soundOn":true,"updatedAt":0};window.__BAKED_CLOUD_CFG__={"url":"","room":"noel-21-be","enabled":false};</script>
+  <!-- ==================== MODAL 7: ADMIN PIN GATE (PIN 431 — RIÊNG BIỆT VỚI 21 EM) ==================== -->
+  <div id="adminPinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="candy-modal-panel rounded-[34px] max-w-xs w-full p-5 space-y-4 card-pop text-center">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-red-950 flex items-center gap-1.5"><span>👑</span> Admin Chủ Phòng</h2>
+        <button id="btnCloseAdminPin" type="button" class="w-8 h-8 rounded-full bg-red-100 text-red-700 font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <p class="text-[11px] font-semibold text-amber-900">Nhập mã PIN Chủ Phòng để chỉnh quà, đặt kết quả Gacha &amp; quản lý 21 em:</p>
+
+      <div class="space-y-1.5">
+        <input id="adminPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Nhập PIN..." class="w-full text-center tracking-[0.45em] text-xl font-bold rounded-2xl border-2 border-amber-300 bg-white px-4 py-2 text-red-950 outline-none focus:border-emerald-500">
+        <div id="adminPinError" class="hidden text-[11px] font-bold text-red-600">❌ Sai mã PIN! Hãy thử lại nhé.</div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-pin-key="1" class="py-2.5 rounded-2xl bg-white hover:bg-amber-100 border-2 border-amber-200 text-base font-bold text-red-950 cursor-pointer active:scale-95">1</button>
+        <button type="button" data-pin-key="2" class="py-2.5 rounded-2xl bg-white hover:bg-amber-100 border-2 border-amber-200 text-base font-bold text-red-950 cursor-pointer active:scale-95">2</button>
+        <button type="button" data-pin-key="3" class="py-2.5 rounded-2xl bg-white hover:bg-amber-100 border-2 border-amber-200 text-base font-bold text-red-950 cursor-pointer active:scale-95">3</button>
+        <button type="button" data-pin-key="4" class="py-2.5 rounded-2xl bg-white hover:bg-amber-100 border-2 border-amber-200 text-base font-bold text-red-950 cursor-pointer active:scale-95">4</button>
+        <button type="button" data-pin-key="5" class="py-2.5 rounded-2xl bg-white hover:bg-amber-100 border-2 border-amber-200 text-base font-bold text-red-950 cursor-pointer active:scale-95">5</button>
+        <button type="button" data-pin-key="6" class="py-2.5 rounded-2xl bg-white hover:bg-amber-100 border-2 border-amber-200 text-base font-bold text-red-950 cursor-pointer active:scale-95">6</button>
+        <button type="button" data-pin-key="7" class="py-2.5 rounded-2xl bg-white hover:bg-amber-100 border-2 border-amber-200 text-base font-bold text-red-950 cursor-pointer active:scale-95">7</button>
+        <button type="button" data-pin-key="8" class="py-2.5 rounded-2xl bg-white hover:bg-amber-100 border-2 border-amber-200 text-base font-bold text-red-950 cursor-pointer active:scale-95">8</button>
+        <button type="button" data-pin-key="9" class="py-2.5 rounded-2xl bg-white hover:bg-amber-100 border-2 border-amber-200 text-base font-bold text-red-950 cursor-pointer active:scale-95">9</button>
+        <button type="button" data-pin-key="back" class="py-2.5 rounded-2xl bg-red-100 hover:bg-red-200 border-2 border-red-200 text-sm font-bold text-red-800 cursor-pointer active:scale-95">⌫</button>
+        <button type="button" data-pin-key="0" class="py-2.5 rounded-2xl bg-white hover:bg-amber-100 border-2 border-amber-200 text-base font-bold text-red-950 cursor-pointer active:scale-95">0</button>
+        <button id="btnSubmitAdminPin" type="button" class="py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white border-2 border-emerald-400 text-sm font-bold cursor-pointer active:scale-95">✓ Vào</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 8: ADMIN HOST CONTROL CENTER (21 EM) ==================== -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-4 bg-black/80 backdrop-blur-md">
+    <div class="candy-modal-panel rounded-[34px] w-full max-w-4xl max-h-[94vh] overflow-y-auto p-3.5 sm:p-5 space-y-3">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">👑</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-red-950 leading-tight">Admin Chủ Phòng — Quản Lý 21 Em</h2>
+            <p class="text-[11px] font-semibold text-emerald-800">Trao bù quà bị xóa/chưa lưu • Đặt trước phần thưởng Gacha • Quản lý kho &amp; lớp</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btnLockAdmin" type="button" class="bg-amber-100 hover:bg-amber-200 text-amber-950 rounded-full px-3 py-1 text-xs font-bold cursor-pointer">🔒 Khóa Admin</button>
+          <button id="btnCloseAdmin" type="button" class="w-8 h-8 rounded-full bg-red-100 text-red-700 font-bold flex items-center justify-center cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- 4 Admin Tabs -->
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button id="adminTabBtnGive" type="button" class="tab-pill active">🎁 Trao / Sửa Quà</button>
+        <button id="adminTabBtnQueue" type="button" class="tab-pill">🎯 Đặt Kết Quả Gacha</button>
+        <button id="adminTabBtnRoster" type="button" class="tab-pill">👥 21 Bé &amp; Nhập DS</button>
+        <button id="adminTabBtnSettings" type="button" class="tab-pill">⚙️ Kho &amp; Bảo Mật</button>
+      </div>
+
+      <!-- TAB 1: DIRECT GIVE / FIX PRIZES FOR ANY STUDENT -->
+      <div id="adminTabGive" class="space-y-2.5">
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-2.5 flex items-center gap-2 flex-wrap">
+          <input id="adminStudentSearch" type="search" placeholder="🔍 Tìm tên bé..." class="w-36 sm:w-44 rounded-full border border-amber-300 bg-white px-2.5 py-1 text-xs font-bold text-red-950 outline-none focus:border-emerald-500">
+          <select id="adminStudentSelect" class="flex-1 min-w-[160px] rounded-full border-2 border-amber-300 bg-white px-3 py-1 text-xs font-bold text-red-950 outline-none"></select>
+          <span id="adminSelectedSummary" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900"></span>
+        </div>
+
+        <div class="flex items-center gap-1 flex-wrap">
+          <button type="button" data-admin-cat="all" class="admin-cat-chip preset-chip active px-2.5 py-0.5 text-[11px] font-bold cursor-pointer">Tất cả</button>
+          <button type="button" data-admin-cat="FOOD" class="admin-cat-chip preset-chip px-2 py-0.5 text-[11px] font-bold cursor-pointer">🍬 Đồ Ăn</button>
+          <button type="button" data-admin-cat="COL" class="admin-cat-chip preset-chip px-2 py-0.5 text-[11px] font-bold cursor-pointer">👗 Đồ Web BST</button>
+          <button type="button" data-admin-cat="CARD" class="admin-cat-chip preset-chip px-2 py-0.5 text-[11px] font-bold cursor-pointer">🃏 Thẻ Quyền Năng</button>
+        </div>
+
+        <div id="adminItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-[340px] overflow-y-auto pr-1"></div>
+
+        <!-- Claimed items recovery strip -->
+        <div id="adminClaimedRecoveryBox" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-2.5 space-y-1.5">
+          <div class="text-[11px] font-bold text-emerald-950">✅ Quà bé này đã bấm "Ấn Nhận" (bấm ↩️ để hoàn lại phòng nếu bấm nhầm):</div>
+          <div id="adminClaimedList" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: QUEUE GUARANTEED GACHA PRIZES -->
+      <div id="adminTabQueue" class="hidden space-y-3">
+        <div class="rounded-2xl bg-gradient-to-r from-fuchsia-50 to-amber-50 border-2 border-fuchsia-300 p-3 space-y-2.5">
+          <div class="text-xs font-bold text-purple-950">🎯 Đặt trước kết quả lượt quay kế tiếp cho bé (vẫn quay hiệu ứng mở bóng hồi hộp như bình thường!):</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+            <select id="adminQueueStudentSelect" class="sm:col-span-4 rounded-2xl border-2 border-amber-300 bg-white px-3 py-1.5 text-xs font-bold text-red-950 outline-none"></select>
+            <select id="adminQueuePrizeSelect" class="sm:col-span-5 rounded-2xl border-2 border-purple-300 bg-white px-3 py-1.5 text-xs font-bold text-purple-950 outline-none"></select>
+            <button id="btnAddQueuedPrize" type="button" class="sm:col-span-3 jelly-btn jelly-green py-1.5 px-3 text-xs font-bold cursor-pointer">＋ Đặt Trước</button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-bold text-red-950">📋 Hàng đợi quà Gacha đã cài đặt cho các bé:</div>
+          <div id="adminQueueList" class="space-y-1.5 max-h-[260px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 21-PLAYER ROSTER & BULK IMPORT -->
+      <div id="adminTabRoster" class="hidden space-y-3">
+        <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-bold text-sky-950">📋 Nhập nhanh danh sách (mỗi dòng 1 tên, tối đa 21 em):</span>
+            <button id="btnAdminFill21" type="button" class="rounded-full bg-amber-200 hover:bg-amber-300 text-amber-950 px-3 py-1 text-[11px] font-bold cursor-pointer">✨ Tạo nhanh đủ 21 bé mẫu</button>
+          </div>
+          <textarea id="adminBulkNamesInput" rows="3" placeholder="Ví dụ:
+Phương Linh
+Minh Khôi
+Bé Bông..." class="w-full rounded-2xl border border-sky-300 bg-white p-2.5 text-xs font-semibold text-slate-900 outline-none focus:border-sky-500"></textarea>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="btnAdminBulkAppend" type="button" class="rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 text-xs font-bold cursor-pointer">＋ Thêm vào danh sách hiện tại</button>
+            <button id="btnAdminBulkReplace" type="button" class="rounded-full bg-sky-600 hover:bg-sky-500 text-white px-3.5 py-1.5 text-xs font-bold cursor-pointer">🔄 Thay mới bằng danh sách này</button>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="text-xs font-bold text-red-950">📊 Bảng tổng hợp 21 bé (<span id="adminRosterCount">0</span>/21):</div>
+          <div id="adminRosterTable" class="space-y-1 max-h-[250px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: STOCK CONTROL & SECURITY -->
+      <div id="adminTabSettings" class="hidden space-y-3">
+        <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-bold text-emerald-950">📦 Chỉnh tồn kho đồ ăn giới hạn hôm nay:</span>
+            <button id="btnAdminRefillAllStock" type="button" class="rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 text-[11px] font-bold cursor-pointer">🔄 Nạp đầy toàn bộ kho</button>
+          </div>
+          <div id="adminStockGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
+
+        <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-3 space-y-2.5">
+          <div class="text-xs font-bold text-red-950">🔐 Cài Đặt Bảo Mật Chủ Phòng:</div>
+          <label class="flex items-center gap-2 text-xs font-bold text-red-900 cursor-pointer">
+            <input id="adminLockResetToggle" type="checkbox" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+            <span>🔒 Khóa nút "Reset toàn bộ" (phải nhập PIN Admin mới xóa được dữ liệu!)</span>
+          </label>
+          <div class="flex items-center gap-2 flex-wrap pt-1">
+            <span class="text-xs font-bold text-amber-900">Đổi mã PIN (mặc định 431):</span>
+            <input id="adminNewPinInput" type="text" inputmode="numeric" maxlength="6" placeholder="431" class="w-24 text-center rounded-full border border-amber-300 bg-white px-3 py-1 text-xs font-bold text-red-950 outline-none">
+            <button id="btnAdminSavePin" type="button" class="rounded-full bg-amber-500 hover:bg-amber-600 text-white px-3 py-1 text-xs font-bold cursor-pointer">💾 Lưu PIN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 9: MULTI-GAME HUB SWITCHER (1 WEB — NHIỀU TRÒ!) ==================== -->
+  <div id="gamesHubModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/80 backdrop-blur-md">
+    <div class="candy-modal-panel rounded-[34px] max-w-xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-5 space-y-3.5 card-pop">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🎮</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-red-950 leading-tight">Cổng Trò Chơi — 1 Web Nhiều Trò</h2>
+            <p class="text-[11px] font-semibold text-emerald-800">Chuyển qua lại các trò trong cùng 1 link web, dữ liệu mỗi trò lưu riêng an toàn!</p>
+          </div>
+        </div>
+        <button id="btnCloseGamesHub" type="button" class="w-8 h-8 rounded-full bg-red-100 text-red-700 font-bold flex items-center justify-center cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <!-- Built-in Linked Games -->
+      <div id="builtinGamesHubList" class="space-y-2"></div>
+
+      <!-- Custom Linked Games -->
+      <div class="rounded-3xl p-3 bg-sky-50 border-2 border-sky-200 space-y-2">
+        <div class="text-xs font-bold text-sky-950">🔗 Trò chơi gắn thêm (dùng chung toàn web):</div>
+        <div id="customGamesHubList" class="space-y-1.5"></div>
+
+        <div class="pt-1.5 border-t border-sky-200 space-y-1.5">
+          <div class="text-[11px] font-bold text-sky-900">＋ Thêm trò mới vào menu (không cần tạo web mới):</div>
+          <div class="grid grid-cols-12 gap-1.5 items-center">
+            <input id="hubAddEmoji" type="text" maxlength="4" value="🎲" class="col-span-2 text-center rounded-xl border border-sky-300 bg-white py-1.5 text-sm outline-none">
+            <input id="hubAddName" type="text" maxlength="48" placeholder="Tên trò (vd: Vòng Quay)" class="col-span-5 rounded-xl border border-sky-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-900 outline-none">
+            <input id="hubAddPath" type="text" placeholder="File (vd: ./tro3.html)" class="col-span-5 rounded-xl border border-sky-300 bg-white px-2.5 py-1.5 text-xs font-mono text-slate-900 outline-none">
+          </div>
+          <button id="btnAddCustomGame" type="button" class="w-full rounded-2xl bg-sky-600 hover:bg-sky-500 text-white py-1.5 text-xs font-bold shadow cursor-pointer active:scale-95 transition">
+            ＋ Gắn trò này vào menu
+          </button>
+        </div>
+      </div>
+
+      <details class="text-[11px] text-amber-950 bg-amber-50 rounded-2xl p-2.5 border border-amber-200">
+        <summary class="font-bold text-red-900 cursor-pointer">💡 Cách thêm trò thứ 2, 3, 4 vào chung 1 web GitHub Pages</summary>
+        <ol class="list-decimal pl-4 mt-1.5 space-y-1 leading-relaxed">
+          <li>Vào repo <strong>21-noon</strong> trên GitHub → bấm <strong>Add file → Create new file</strong> (hoặc <strong>Upload files</strong>).</li>
+          <li>Đặt tên file ví dụ <code>50em.html</code> (cho bản 50 em) hoặc <code>tro3.html</code> → dán code vào rồi bấm <strong>Commit changes</strong>.</li>
+          <li>Quay lại web chính → bấm nút <strong>🎮 Trò Chơi</strong> ở góc trên là chuyển qua lại mọi trò chỉ bằng 1 chạm!</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+
+  <script id="bakedSeedScript">window.__BAKED_NOEL_STATE__={"dayKey":"2026-12-16","dayOffset":0,"monthOffset":0,"stock":{"SSR":{"remaining":1,"depletedDay":null},"R":{"remaining":5,"depletedDay":null},"MILKTEA":{"remaining":6,"depletedDay":null},"FRUIT":{"remaining":10,"depletedDay":null}},"globalTotalPulls":0,"players":[{"id":"p_1797428988453_0_7670","name":"Bé Bông","gender":"girl","hairStyle":"pigtails","hairColor":"#78350f","face":"sparkle","outfit":"santa","totalPulls":0,"roomFood":{},"claimedFood":{},"wardrobe":{},"equipped":{"head":null,"face":null,"outfit":null,"pet":null,"aura":null},"roomDecor":[],"stolenFood":{},"powerCards":[],"queuedPrizes":[],"activeLucky2x":false},{"id":"p_1797428988453_1_5590","name":"Minh Khôi","gender":"boy","hairStyle":"short","hairColor":"#2d1b18","face":"happy","outfit":"school","totalPulls":0,"roomFood":{},"claimedFood":{},"wardrobe":{},"equipped":{"head":null,"face":null,"outfit":null,"pet":null,"aura":null},"roomDecor":[],"stolenFood":{},"powerCards":[],"queuedPrizes":[],"activeLucky2x":false},{"id":"p_1797428988453_2_1737","name":"Thỏ Ngọc","gender":"girl","hairStyle":"long","hairColor":"#ec4899","face":"cat","outfit":"event","totalPulls":0,"roomFood":{},"claimedFood":{},"wardrobe":{},"equipped":{"head":null,"face":null,"outfit":null,"pet":null,"aura":null},"roomDecor":[],"stolenFood":{},"powerCards":[],"queuedPrizes":[],"activeLucky2x":false}],"activePlayerId":"p_1797428988453_0_7670","history":[],"soundOn":true,"adminSettings":{"pin":"431","lockReset":false},"updatedAt":0};window.__BAKED_CLOUD_CFG__={"url":"","room":"noel-21-be","enabled":false};</script>
   <script>
     // Capture pristine initial HTML before runtime SVG/modal mutations for 1-click standalone index.html export!
     const PRISTINE_DOC_HTML = (() => {
       try {
         const clone = document.documentElement.cloneNode(true);
+        clone.removeAttribute('class');
         clone.querySelectorAll('head style:not(#appCustomStyles)').forEach(s => s.remove());
+        clone.querySelectorAll('meta[http-equiv="Content-Security-Policy"], meta[http-equiv="content-security-policy"]').forEach(m => m.remove());
         return '<!DOCTYPE html>\n' + clone.outerHTML;
       } catch (_) {
         return '';
@@ -2071,25 +2272,23 @@
         }
       };
 
-      // DAINTY SMALL MOUTHS (3px–5px max — never oversized!)
+      // DAINTY SMALL MOUTHS (3px–6px max — expressive & crisp!)
       const drawDaintyMouth = (kind) => {
         const mc = isBoy ? '#a8555e' : '#c75269';
         const mp = '#ff9bb0';
         if (kind === 'cat') {
-          // Cute tiny 5px :3 cat mouth (x=29..33, y=31..32)
           p.drawMap(29, 31, ['O.O.O', '.O.O.'], { O: mc });
         } else if (kind === 'open') {
-          // Dainty 4×2 happy smile (x=30..33, y=31..32)
           p.drawMap(30, 31, ['OOOO', '.PP.'], { O: mc, P: mp });
+        } else if (kind === 'grin') {
+          // Energetic bright white toothy shonen grin!
+          p.drawMap(29, 30, ['OOOOOO', 'OWWWWO', '.OOOO.'], { O: mc, W });
+        } else if (kind === 'sleepy') {
+          p.drawMap(31, 31, ['OO', 'OO'], { O: mc });
         } else if (kind === 'smirk') {
-          p.drawMap(30, 31, ['..O', 'OO.'], { O: mc });
+          p.drawMap(30, 31, ['..OO', 'OO..'], { O: mc });
         } else {
-          // Tiny sweet 4px smile (x=30..33)
-          if (isBoy) {
-            p.drawMap(30, 31, ['O..O', '.OO.'], { O: mc });
-          } else {
-            p.drawMap(30, 31, ['O..O', '.OO.'], { O: mc });
-          }
+          p.drawMap(30, 31, ['O..O', '.OO.'], { O: mc });
         }
       };
 
@@ -2113,6 +2312,50 @@
         drawSymAnimeEye(false, '#3b175c', '#7c3aed', '#fde047', true);
         drawSymAnimeEye(true,  '#3b175c', '#7c3aed', '#fde047', true);
         drawDaintyMouth('open');
+      } else if (av.face === 'grin') {
+        drawSymAnimeEye(false, eyeDark, eyeTheme, eyeLight, true);
+        drawSymAnimeEye(true,  eyeDark, eyeTheme, eyeLight, true);
+        drawDaintyMouth('grin');
+      } else if (av.face === 'confident') {
+        // Sharp cool half-lidded anime eyes + angled brows + smirk!
+        const pal = { E, W, D: eyeDark, M: eyeTheme, L: eyeLight, P: '#180d1e', B: Ho };
+        p.drawMap(21, 21, [
+          'BBB....',
+          '...BB..',
+          '.EEEEE.',
+          '.EEEEE.',
+          '.WMPMD.',
+          '.WMLWM.',
+          '..WMM..'
+        ], pal);
+        p.drawMap(36, 21, [
+          '....BBB',
+          '..BB...',
+          '.EEEEE.',
+          '.EEEEE.',
+          '.DMPMW.',
+          '.MWLMW.',
+          '..MMW..'
+        ], pal);
+        drawDaintyMouth('smirk');
+      } else if (av.face === 'sleepy') {
+        // Chill relaxed droopy half-closed eyes + cute sleepy 'o' mouth!
+        const pal = { E, W, D: eyeDark, M: eyeTheme, L: eyeLight, B: Ho };
+        p.drawMap(21, 22, [
+          '.BBBB..',
+          '.......',
+          'EEEEEEE',
+          '.WDMDD.',
+          '..WML..'
+        ], pal);
+        p.drawMap(36, 22, [
+          '..BBBB.',
+          '.......',
+          'EEEEEEE',
+          '.DDMDW.',
+          '..LMW..'
+        ], pal);
+        drawDaintyMouth('sleepy');
       } else if (av.face === 'wink') {
         drawSymAnimeEye(false, eyeDark, eyeTheme, eyeLight, false);
         p.drawMap(36, 24, ['.EEEE.', 'E....E'], { E });
@@ -2139,13 +2382,27 @@
 
       // 7. ULTRA-CLEAR ROUND SCULPTED FRONT HAIR, STRAND GROOVES & GLOSSY ANIME SHINE (ZERO OUTLINE OVER FACE!)
       const frontHair = new PixelGrid(64, 64);
+      const isShortCut = ['short', 'spiky', 'undercut', 'sidepart', 'cap_hair'].includes(av.hairStyle);
       for (let y = 7; y <= 18; y++) {
         const hw = crownHw(y);
         frontHair.hline(31 - hw, 32 + hw, y, H);
       }
 
-      // Side hair framing: Short crisp sideburns for Boys (y=18..25) vs graceful cheek locks for Girls (y=18..35)!
-      if (isBoy) {
+      // Side hair framing: Clean fade for undercut, crisp sideburns for boy/short cuts, graceful locks for girl/mullet!
+      if (av.hairStyle === 'undercut') {
+        // Fresh tapered undercut temples!
+        for (let y = 18; y <= 23; y++) {
+          const w = y < 21 ? 2 : 1;
+          frontHair.rect(18, y, w, 1, Hd);
+          frontHair.rect(46 - w, y, w, 1, Hd);
+        }
+      } else if (av.hairStyle === 'mullet') {
+        for (let y = 18; y <= 28; y++) {
+          const lockW = y < 23 ? 3 : (y < 26 ? 2 : 1);
+          frontHair.rect(17, y, lockW, 1, y > 24 ? Hd : H);
+          frontHair.rect(47 - lockW, y, lockW, 1, y > 24 ? Hd : H);
+        }
+      } else if (isBoy || isShortCut) {
         for (let y = 18; y <= 25; y++) {
           const lockW = y < 22 ? 3 : (y < 24 ? 2 : 1);
           frontHair.rect(17, y, lockW, 1, y > 22 ? Hd : H);
@@ -2164,9 +2421,61 @@
         }
       }
 
-      // Distinct feathered bangs with crisp strand groove separations (so every hair lock is super clear!)
-      if (av.hairStyle === 'short' || isBoy) {
-        // Textured spiky anime bangs + cute crown cowlick/ahoge perched on the round crown
+      // Distinct feathered bangs with crisp strand groove separations!
+      if (av.hairStyle === 'spiky') {
+        // Dynamic upward shonen anime spikes + sharp foreground bangs!
+        frontHair.drawMap(18, 3, [
+          '......H......H........',
+          '.....HH.....HHH.......',
+          '..H..HHH...HHHH...H...',
+          '.HH.HHHHH.HHHHHH.HH...',
+          'HHHHHHHHHHHHHHHHHHHH..',
+          'HHHHHHHHHHHHHHHHHHHHH.'
+        ], { H });
+        const tufts = [[19, 20], [23, 22], [27, 21], [31, 22], [35, 21], [39, 22], [43, 19]];
+        tufts.forEach(([sx, tipY]) => {
+          frontHair.rect(sx, 17, 3, tipY - 16, H);
+          frontHair.set(sx + 1, tipY, Hd);
+          frontHair.set(sx, 18, Hg);
+        });
+      } else if (av.hairStyle === 'undercut') {
+        // Voluminous swept-up modern pompadour quiff on top + clean handsome forehead!
+        frontHair.ellipse(32.5, 9.5, 11.5, 4.6, H);
+        frontHair.ellipse(34, 8.2, 8.5, 2.4, Hl);
+        frontHair.hline(29, 39, 7, Hll);
+        // Clean diagonal swept-up forehead line
+        for (let x = 20; x <= 43; x++) {
+          const cutY = x < 26 ? 17 : (x < 34 ? 16 : 18);
+          for (let y = cutY + 1; y <= 18; y++) frontHair.grid[y][x] = null;
+        }
+        frontHair.rect(35, 17, 6, 2, H); frontHair.set(39, 19, Hd);
+      } else if (av.hairStyle === 'sidepart') {
+        // Handsome Korean 7/3 comma side-part bangs!
+        // Clear diagonal skin part notch at x=24..26
+        for (let y = 16; y <= 18; y++) { frontHair.grid[y][25] = null; frontHair.grid[y][26] = null; }
+        frontHair.grid[15][25] = Hg;
+        // Left neat swept lock (30% side)
+        frontHair.rect(19, 17, 5, 3, H); frontHair.set(22, 20, Hd); frontHair.set(20, 18, Hl);
+        // Right sweeping comma curtain (70% side)
+        frontHair.rect(27, 17, 5, 4, H); frontHair.set(28, 21, Hd); frontHair.set(27, 18, Hl);
+        frontHair.rect(32, 17, 5, 3, H); frontHair.set(34, 20, Hd); frontHair.set(32, 18, Hg);
+        frontHair.rect(37, 17, 6, 3, H); frontHair.set(41, 20, Hd); frontHair.set(37, 18, Hg);
+      } else if (av.hairStyle === 'mullet') {
+        // Trendy K-pop wolf-cut parted curtain bangs!
+        frontHair.grid[17][31] = null; frontHair.grid[17][32] = null;
+        frontHair.grid[18][31] = null; frontHair.grid[18][32] = null;
+        frontHair.rect(19, 17, 5, 4, H); frontHair.set(20, 21, Hd); frontHair.set(24, 18, Hg);
+        frontHair.rect(25, 17, 5, 3, H); frontHair.set(28, 20, Hd);
+        frontHair.rect(34, 17, 5, 3, H); frontHair.set(35, 20, Hd);
+        frontHair.rect(40, 17, 5, 4, H); frontHair.set(43, 21, Hd); frontHair.set(39, 18, Hg);
+      } else if (av.hairStyle === 'cap_hair') {
+        // Neat short bangs peeking cleanly from under the baseball cap!
+        const tufts = [[20, 19], [25, 20], [30, 20], [35, 20], [40, 19]];
+        tufts.forEach(([sx, tipY]) => {
+          frontHair.rect(sx, 17, 4, tipY - 16, H);
+          frontHair.set(sx + 1, tipY, Hd);
+        });
+      } else if (av.hairStyle === 'short' || isBoy) {
         if (av.hairStyle === 'short') {
           frontHair.drawMap(28, 4, ['..H.....', '.HH..H..', '.HHH.HH.'], { H });
         }
@@ -2174,7 +2483,7 @@
         tufts.forEach(([sx, tipY]) => {
           frontHair.rect(sx, 17, 3, tipY - 16, H);
           frontHair.set(sx + 1, tipY, Hd);
-          frontHair.set(sx, 18, Hg); // crisp dark strand groove!
+          frontHair.set(sx, 18, Hg);
         });
       } else if (av.hairStyle === 'curly') {
         [21, 26, 31.5, 37, 42].forEach(cx => {
@@ -2182,7 +2491,6 @@
           frontHair.set(Math.round(cx), 17, Hl);
         });
       } else {
-        // Soft parted anime girl bangs with clear lock grooves
         frontHair.rect(20, 18, 4, 2, H); frontHair.set(21, 20, Hd); frontHair.set(24, 17, Hg);
         frontHair.rect(25, 18, 4, 2, H); frontHair.set(27, 20, Hd); frontHair.set(29, 17, Hg);
         frontHair.rect(30, 18, 4, 3, H); frontHair.rect(31, 21, 2, 1, Hd);
@@ -2201,7 +2509,6 @@
           frontHair.set(x, hy, Hll);
         }
       }
-      // Curved soft top crown highlight following the circular arch
       frontHair.hline(28, 35, 8, Hl);
       frontHair.hline(25, 27, 9, Hl); frontHair.hline(36, 38, 9, Hl);
 
@@ -2216,6 +2523,28 @@
         }
       }
       p.stampSelOut(frontHair, Ho, (x, y) => !faceLayer.get(x, y));
+
+      // Sporty Pixel Baseball Cap for 'cap_hair' (drawn crisp right over hair crown!)
+      if (av.hairStyle === 'cap_hair') {
+        const cap = new PixelGrid(64, 64);
+        // Crown button + domed navy-blue cap body
+        cap.rect(30, 4, 4, 2, '#ef4444');
+        for (let y = 6; y <= 14; y++) {
+          const hw = y === 6 ? 8 : (y === 7 ? 11 : (y <= 9 ? 13 : (y <= 12 ? 14 : 15)));
+          cap.hline(31 - hw, 32 + hw, y, '#1d4ed8');
+          cap.rect(31 - hw + 1, y, 3, 1, '#3b82f6');
+          cap.rect(32 + hw - 3, y, 3, 1, '#1e3a8a');
+        }
+        // Crisp white front panel + golden star crest
+        cap.rect(26, 7, 12, 7, '#f8fafc');
+        cap.drawMap(30, 9, ['.Y.', 'YYY', '.Y.'], { Y: '#facc15' });
+        // Bold red visor brim extending across forehead
+        cap.hline(14, 49, 14, '#ef4444');
+        cap.hline(13, 50, 15, '#dc2626');
+        cap.hline(15, 48, 16, '#991b1b');
+        cap.hline(17, 46, 14, '#f87171');
+        p.stampSelOut(cap, '#172554');
+      }
 
       // 8. DETAILED 64×64 HEADPIECE OVERLAY (Hugs the smooth round crown!)
       const headGear = new PixelGrid(64, 64);
@@ -2318,12 +2647,12 @@
       return p.toSvg(size, size);
     }
 
-    // 6 DISTINCT 16×16 PIXEL OUTFIT CATEGORY ICONS (Đi Học, Đi Chơi, Đồ Ngủ, Sự Kiện, Noel, Kẹo)
-    function renderOutfitIconSvg(outfitId, size = 34) {
+    // 10 DISTINCT 16×16 PIXEL OUTFIT CATEGORY ICONS (Gender-Aware for Boys & Girls!)
+    function renderOutfitIconSvg(outfitId, size = 34, gender = 'girl') {
       const p = new PixelGrid(16, 16);
       const O = '#2d1a26', W = '#ffffff';
+      const isBoy = gender === 'boy';
       if (outfitId === 'school') {
-        // Navy sailor / school blazer with crisp white collar & red tie
         p.drawMap(1, 1, [
           '...OOOOOOOOOO...',
           '..OBBWWWWWWBBO..',
@@ -2340,7 +2669,6 @@
           '....OOOOOOOO....'
         ], { O, B: '#1e3a8a', d: '#172554', W, R: '#ef4444' });
       } else if (outfitId === 'casual') {
-        // Street color-block hoodie (teal body + cream sleeves + orange hood & pocket)
         p.drawMap(1, 1, [
           '....OOOOOOOO....',
           '...OAAAAAAAAO...',
@@ -2356,8 +2684,73 @@
           '....OBB..BBO....',
           '....OOO..OOO....'
         ], { O, T: '#0d9488', d: '#0f766e', W: '#f8fafc', A: '#f97316', B: '#2563eb' });
+      } else if (outfitId === 'sport') {
+        // #10 Royal Blue & Gold Athletic Jersey + Shorts
+        p.drawMap(1, 1, [
+          '...OOOOOOOOOO...',
+          '..OBBYYYYYYBBO..',
+          '.OBBBBYBBYBBBBO.',
+          'OBBB.OBBBBO.BBBO',
+          '.OOO.OBWWBO.OOO.',
+          '....OBBWWBBO....',
+          '....OBBWWBBO....',
+          '....OBYYYYBO....',
+          '....ODDDDDDO....',
+          '....ODW..WDO....',
+          '....ODW..WDO....',
+          '....OOO..OOO....'
+        ], { O, B: '#2563eb', D: '#1e3a8a', Y: '#facc15', W });
+      } else if (outfitId === 'street') {
+        // Red & White Varsity Bomber Jacket + Dark Joggers
+        p.drawMap(1, 1, [
+          '...OOOOOOOOOO...',
+          '..OKKRRRRRRKKO..',
+          '.OWWRRRWWRRRWWO.',
+          'OWWW.ORWWRO.WWWO',
+          'OWW.ORRWWRRO.WWO',
+          '.OO.ORRYWRRO.OO.',
+          '....ORRWWRRO....',
+          '....OKKKKKKO....',
+          '....ODDDDDDO....',
+          '....ODD..DDO....',
+          '....ODD..DDO....',
+          '....OWW..WWO....',
+          '....OOO..OOO....'
+        ], { O, R: '#dc2626', W: '#f8fafc', K: '#0f172a', D: '#334155', Y: '#facc15' });
+      } else if (outfitId === 'knight') {
+        // Silver-Armored Royal Blue Prince/Knight Tunic + Crimson Cape
+        p.drawMap(1, 1, [
+          '...OOOOOOOOOO...',
+          '..OSSRBBBBSSO...',
+          '.OSSRBBYYBBRSO..',
+          'OSSS.OBYYBO.SSSO',
+          '.OOO.OBBBBO.OOO.',
+          '....OYYYYYYO....',
+          '....OBBWWBBO....',
+          '...OBBBWWBBBO...',
+          '...OBBBWWBBBO...',
+          '....OSS..SSO....',
+          '....OSS..SSO....',
+          '....OOO..OOO....'
+        ], { O, S: '#cbd5e1', B: '#1d4ed8', R: '#dc2626', Y: '#facc15', W });
+      } else if (outfitId === 'gamer') {
+        // Cyber Midnight Tech Hoodie + Glowing Cyan Headphones!
+        p.drawMap(1, 1, [
+          '...OOOOOOOOOO...',
+          '..OKKCCCCCCKKO..',
+          '.OKCCKKKKKKCCKO.',
+          'OKCK.OKCCKO.KCKO',
+          'OKK.OKCCCCKO.KKO',
+          '.OO.OKKKKKKO.OO.',
+          '....OKCCCCKO....',
+          '....OKKKKKKO....',
+          '....ODDDDDDO....',
+          '....ODC..CDO....',
+          '....ODD..DDO....',
+          '....OCC..CCO....',
+          '....OOO..OOO....'
+        ], { O, K: '#1e293b', D: '#0f172a', C: '#22d3ee' });
       } else if (outfitId === 'sleep') {
-        // Cozy sky-blue & white striped pajama + gold crescent moon!
         p.drawMap(1, 1, [
           '...OOOOOOOOOO...',
           '..OWWWBBBBWWWO..',
@@ -2374,40 +2767,73 @@
           '....OOO..OOO....'
         ], { O, B: '#7dd3fc', W: '#f0f9ff', Y: '#fde047' });
       } else if (outfitId === 'event') {
-        // Glamorous royal burgundy-gold gala gown / suit with golden sash & sparkle
-        p.drawMap(1, 1, [
-          '.....OOOOOO.....',
-          '...OOWWYYWWOO...',
-          '..OWWRRYYRRWWO..',
-          '.OWW.ORRRRO.WWO.',
-          '..OO.OYYYYO.OO..',
-          '....ORRRRRRO....',
-          '...ORRLRRDRRO...',
-          '..ORRLRRRRDRRO..',
-          '.ORRLRRRRRRDRRO.',
-          '.ORRRRRRRRRRRRO.',
-          '.OYYYYYYYYYYYYO.',
-          '.OWWWWWWWWWWWWO.',
-          '..OOOOOOOOOOOO..'
-        ], { O, R: '#be123c', L: '#f43f5e', D: '#881337', Y: '#facc15', W: '#fff1f2' });
+        if (isBoy) {
+          // Handsome Prince Tuxedo Suit + Crimson Bow-Tie & Gold Waistcoat
+          p.drawMap(1, 1, [
+            '...OOOOOOOOOO...',
+            '..OKKWWWWWWKKO..',
+            '.OKKKWWRRWWKKKO.',
+            'OKKK.OKWWKO.KKKO',
+            'OKK.OKKYYKKO.KKO',
+            '.OO.OKKKKKKO.OO.',
+            '....OKKYYKKO....',
+            '....OKKKKKKO....',
+            '....OKK..KKO....',
+            '....OKK..KKO....',
+            '....OKK..KKO....',
+            '....OOO..OOO....'
+          ], { O, K: '#1e293b', W, R: '#ef4444', Y: '#facc15' });
+        } else {
+          p.drawMap(1, 1, [
+            '.....OOOOOO.....',
+            '...OOWWYYWWOO...',
+            '..OWWRRYYRRWWO..',
+            '.OWW.ORRRRO.WWO.',
+            '..OO.OYYYYO.OO..',
+            '....ORRRRRRO....',
+            '...ORRLRRDRRO...',
+            '..ORRLRRRRDRRO..',
+            '.ORRLRRRRRRDRRO.',
+            '.ORRRRRRRRRRRRO.',
+            '.OYYYYYYYYYYYYO.',
+            '.OWWWWWWWWWWWWO.',
+            '..OOOOOOOOOOOO..'
+          ], { O, R: '#be123c', L: '#f43f5e', D: '#881337', Y: '#facc15', W: '#fff1f2' });
+        }
       } else if (outfitId === 'candy') {
-        // Peppermint strawberry-pink & mint overalls
-        p.drawMap(1, 1, [
-          '...OOOOOOOOOO...',
-          '..OWWPPWWPPWWO..',
-          '.OWWWPPWWPPWWWO.',
-          'OWWW.PYPPYP.WWWO',
-          '.OOO.PPPPPP.OOO.',
-          '....OPWMPWPO....',
-          '....OOMMMMOO....',
-          '...OPPPWMPPPO...',
-          '..OPWMPPPWMPPO..',
-          '..OPPPPPPPPPPO..',
-          '..OWWWWWWWWWWO..',
-          '...OOOOOOOOOO...'
-        ], { O, P: '#ec4899', M: '#34d399', W, Y: '#fef08a' });
+        if (isBoy) {
+          // Cool Mint & Sky-Blue Peppermint Knit Sweater!
+          p.drawMap(1, 1, [
+            '...OOOOOOOOOO...',
+            '..OWWWWWWWWWWO..',
+            '.OBBBMMMMMMBBBO.',
+            'OBBB.MWMMWM.BBBO',
+            'OMM.OBBBBBBO.MMO',
+            '.OO.OMMMMMMO.OO.',
+            '....OWWWWWWO....',
+            '....OBBBBBBO....',
+            '....ODDDDDDO....',
+            '....ODD..DDO....',
+            '....ODD..DDO....',
+            '....OOO..OOO....'
+          ], { O, B: '#0ea5e9', M: '#34d399', W, D: '#0f766e' });
+        } else {
+          p.drawMap(1, 1, [
+            '...OOOOOOOOOO...',
+            '..OWWPPWWPPWWO..',
+            '.OWWWPPWWPPWWWO.',
+            'OWWW.PYPPYP.WWWO',
+            '.OOO.PPPPPP.OOO.',
+            '....OPWMPWPO....',
+            '....OOMMMMOO....',
+            '...OPPPWMPPPO...',
+            '..OPWMPPPWMPPO..',
+            '..OPPPPPPPPPPO..',
+            '..OWWWWWWWWWWO..',
+            '...OOOOOOOOOO...'
+          ], { O, P: '#ec4899', M: '#34d399', W, Y: '#fef08a' });
+        }
       } else {
-        // Classic crimson Santa coat with white fur trim & gold buckle
         p.drawMap(1, 1, [
           '...OOOOOOOOOO...',
           '..OWWWWWWWWWWO..',
@@ -3033,10 +3459,11 @@
     ];
     const DEMO_NAMES_21 = DEMO_PLAYERS_21.map(p => p.name);
     const GENDERS = ['girl', 'boy', 'neutral'];
-    const HAIR_STYLES = ['bob', 'long', 'pigtails', 'short', 'curly', 'bun'];
-    const HAIR_COLORS = ['#2d1b18', '#78350f', '#eab308', '#ec4899', '#38bdf8', '#dc2626'];
-    const FACES = ['happy', 'sparkle', 'wink', 'cat', 'cool'];
-    const OUTFITS = ['school', 'casual', 'sleep', 'event', 'santa', 'candy'];
+    const BOY_HAIR_STYLES = ['short', 'spiky', 'undercut', 'sidepart', 'mullet', 'cap_hair', 'curly', 'bob'];
+    const HAIR_STYLES = ['bob', 'long', 'pigtails', 'short', 'curly', 'bun', 'spiky', 'undercut', 'sidepart', 'mullet', 'cap_hair'];
+    const HAIR_COLORS = ['#2d1b18', '#78350f', '#eab308', '#cbd5e1', '#1d4ed8', '#059669', '#7c3aed', '#ec4899', '#38bdf8', '#dc2626'];
+    const FACES = ['happy', 'grin', 'confident', 'cool', 'sparkle', 'wink', 'cat', 'sleepy'];
+    const OUTFITS = ['school', 'casual', 'sport', 'street', 'knight', 'gamer', 'sleep', 'event', 'santa', 'candy'];
 
     function makePlayer(idx, name, overrides = {}) {
       const preset = DEMO_PLAYERS_21[idx] || {};
@@ -3045,7 +3472,7 @@
         id: 'p_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 9999),
         name: name || preset.name || `Bé ${idx + 1}`,
         gender,
-        hairStyle: overrides.hairStyle || preset.hairStyle || (gender === 'boy' ? 'short' : HAIR_STYLES[idx % HAIR_STYLES.length]),
+        hairStyle: overrides.hairStyle || preset.hairStyle || (gender === 'boy' ? BOY_HAIR_STYLES[idx % BOY_HAIR_STYLES.length] : HAIR_STYLES[idx % HAIR_STYLES.length]),
         hairColor: overrides.hairColor || preset.hairColor || HAIR_COLORS[idx % HAIR_COLORS.length],
         face: overrides.face || preset.face || FACES[idx % FACES.length],
         outfit: normalizeOutfitId(overrides.outfit || preset.outfit || OUTFITS[idx % OUTFITS.length]),
@@ -3057,6 +3484,7 @@
         roomDecor: [],       // up to 6 equipped decor IDs
         stolenFood: {},      // { foodId: count } recoverable via Police 113
         powerCards: [],      // [{ uid, type: 'LUCKY_2X'|'SWAP'|'THIEF_CARD'|'POLICE', pct?, rankName, badge }]
+        queuedPrizes: [],    // Admin guaranteed next-roll drops: [{ kind: 'FOOD'|'COL'|'CARD', id, tier }]
         activeLucky2x: false
       };
     }
@@ -3074,7 +3502,8 @@
         players: [p1, p2, p3],
         activePlayerId: p1.id,
         history: [],
-        soundOn: true
+        soundOn: true,
+        adminSettings: { pin: '431', lockReset: false }
       };
     }
 
@@ -3087,6 +3516,11 @@
     let foodClaimMode = 'individual'; // 'individual' | 'all'
     let selectedFoodIds = new Set();
     let editingPlayerId = null;
+    let isAdminUnlocked = false;
+    let pendingAdminCallback = null;
+    let currentAdminTab = 'give';
+    let adminCatFilter = 'all';
+    let adminSelectedPlayerId = null;
 
     function getActivePlayer() {
       let p = state.players.find(x => x.id === state.activePlayerId);
@@ -3124,6 +3558,7 @@
         if (!Array.isArray(merged.roomDecor)) merged.roomDecor = [];
         if (!merged.stolenFood || typeof merged.stolenFood !== 'object') merged.stolenFood = {};
         if (!Array.isArray(merged.powerCards)) merged.powerCards = [];
+        if (!Array.isArray(merged.queuedPrizes)) merged.queuedPrizes = [];
         if (typeof merged.totalPulls !== 'number') merged.totalPulls = 0;
         merged.activeLucky2x = !!merged.activeLucky2x;
         return merged;
@@ -3136,6 +3571,9 @@
       if (typeof state.dayOffset !== 'number') state.dayOffset = 0;
       if (typeof state.monthOffset !== 'number') state.monthOffset = 0;
       if (typeof state.dayKey !== 'string' || !state.dayKey) state.dayKey = getEffectiveDayKey();
+      if (!state.adminSettings || typeof state.adminSettings !== 'object') state.adminSettings = { pin: '431', lockReset: false };
+      if (typeof state.adminSettings.pin !== 'string' || !state.adminSettings.pin) state.adminSettings.pin = '431';
+      state.adminSettings.lockReset = !!state.adminSettings.lockReset;
     }
 
     function checkFlexibleDailyRollover(silent = false) {
@@ -4038,8 +4476,13 @@
        ========================================================================= */
     function executeSingleRoll(player, bonusMultiplier = 1) {
       checkFlexibleDailyRollover(true);
-      const r = secureRandomInt(1000); // Exact 0..999
       const theme = getActiveMonthlyTheme();
+
+      // Check Admin-queued guaranteed prize for this student first!
+      let forcedQueue = null;
+      if (Array.isArray(player.queuedPrizes) && player.queuedPrizes.length > 0) {
+        forcedQueue = player.queuedPrizes.shift();
+      }
 
       // Exact cumulative intervals summing to 1000:
       // 0          -> SSR Kem (1)             [0.1%]
@@ -4056,19 +4499,24 @@
       // 942..964   -> THIEF_CARD Thẻ Trộm Quà (23)       [2.3%]
       // 965..999   -> THIEF_AMBUSH Tên Trộm Tập Kích (35) [3.5%]
       let tier = 'N';
-      if (r === 0) tier = state.stock.SSR.remaining > 0 ? 'SSR' : 'COL_COMMON';
-      else if (r <= 10) tier = state.stock.R.remaining > 0 ? 'R' : 'N';
-      else if (r <= 28) tier = state.stock.MILKTEA.remaining > 0 ? 'MILKTEA' : 'N';
-      else if (r <= 64) tier = state.stock.FRUIT.remaining > 0 ? 'FRUIT' : 'N';
-      else if (r <= 474) tier = 'N';
-      else if (r <= 478) tier = 'COL_RARE';
-      else if (r <= 499) tier = 'COL_EPIC';
-      else if (r <= 889) tier = 'COL_COMMON';
-      else if (r <= 891) tier = 'LUCKY_2X';
-      else if (r <= 915) tier = 'SWAP';
-      else if (r <= 941) tier = 'POLICE';
-      else if (r <= 964) tier = 'THIEF_CARD';
-      else tier = 'THIEF_AMBUSH';
+      if (forcedQueue && forcedQueue.tier && TIERS[forcedQueue.tier]) {
+        tier = forcedQueue.tier;
+      } else {
+        const r = secureRandomInt(1000); // Exact 0..999
+        if (r === 0) tier = state.stock.SSR.remaining > 0 ? 'SSR' : 'COL_COMMON';
+        else if (r <= 10) tier = state.stock.R.remaining > 0 ? 'R' : 'N';
+        else if (r <= 28) tier = state.stock.MILKTEA.remaining > 0 ? 'MILKTEA' : 'N';
+        else if (r <= 64) tier = state.stock.FRUIT.remaining > 0 ? 'FRUIT' : 'N';
+        else if (r <= 474) tier = 'N';
+        else if (r <= 478) tier = 'COL_RARE';
+        else if (r <= 499) tier = 'COL_EPIC';
+        else if (r <= 889) tier = 'COL_COMMON';
+        else if (r <= 891) tier = 'LUCKY_2X';
+        else if (r <= 915) tier = 'SWAP';
+        else if (r <= 941) tier = 'POLICE';
+        else if (r <= 964) tier = 'THIEF_CARD';
+        else tier = 'THIEF_AMBUSH';
+      }
 
       state.globalTotalPulls += 1;
       player.totalPulls += 1;
@@ -4117,9 +4565,12 @@
 
       // 3. MONTHLY COLLECTION ITEM (Unlimited, Duplicates Allowed!)
       if (['COL_RARE', 'COL_EPIC', 'COL_COMMON'].includes(tier)) {
-        const pool = theme.items.filter(it => it.rarity === tier);
-        const picked = pool[secureRandomInt(pool.length)];
-        const colItem = ALL_COL_ITEMS[picked.id];
+        let colItem = (forcedQueue && forcedQueue.kind === 'COL' && ALL_COL_ITEMS[forcedQueue.id]) ? ALL_COL_ITEMS[forcedQueue.id] : null;
+        if (!colItem) {
+          const pool = theme.items.filter(it => it.rarity === tier);
+          const picked = pool[secureRandomInt(pool.length)];
+          colItem = ALL_COL_ITEMS[picked.id];
+        }
         const prevCount = player.wardrobe[colItem.id] || 0;
         const qty = bonusMultiplier > 1 ? 2 : 1;
         player.wardrobe[colItem.id] = prevCount + qty;
@@ -4127,18 +4578,24 @@
           player.roomDecor.push(colItem.id);
         }
 
-        state.history.unshift({ num: state.globalTotalPulls, playerName: player.name, tier, label: `[${theme.code}] ${colItem.name}${qty > 1 ? ' ×2!' : (prevCount > 0 ? ' (Trùng)' : ' (MỚI!)')}` });
+        state.history.unshift({ num: state.globalTotalPulls, playerName: player.name, tier: colItem.rarity, label: `[${colItem.monthCode}] ${colItem.name}${qty > 1 ? ' ×2!' : (prevCount > 0 ? ' (Trùng)' : ' (MỚI!)')}` });
         if (state.history.length > 80) state.history.length = 80;
-        return { kind: 'COL', tier, colItem, isNew: prevCount === 0, isDuplicate: prevCount > 0, ownedAfter: prevCount + qty, qty };
+        return { kind: 'COL', tier: colItem.rarity, colItem, isNew: prevCount === 0, isDuplicate: prevCount > 0, ownedAfter: prevCount + qty, qty };
       }
 
       // 4. FOOD PRIZE (SSR, R, MILKTEA, FRUIT, N)
-      if (STOCK_TIERS.includes(tier)) {
+      if (STOCK_TIERS.includes(tier) && !forcedQueue) {
+        state.stock[tier].remaining = Math.max(0, state.stock[tier].remaining - 1);
+        if (state.stock[tier].remaining === 0) state.stock[tier].depletedDay = state.dayKey;
+      } else if (STOCK_TIERS.includes(tier) && forcedQueue && state.stock[tier] && state.stock[tier].remaining > 0) {
         state.stock[tier].remaining = Math.max(0, state.stock[tier].remaining - 1);
         if (state.stock[tier].remaining === 0) state.stock[tier].depletedDay = state.dayKey;
       }
-      const fpool = FOOD_ITEMS.filter(it => it.tier === tier);
-      const item = fpool[secureRandomInt(fpool.length)];
+      let item = (forcedQueue && forcedQueue.kind === 'FOOD') ? FOOD_ITEMS.find(it => it.id === forcedQueue.id) : null;
+      if (!item) {
+        const fpool = FOOD_ITEMS.filter(it => it.tier === tier);
+        item = fpool[secureRandomInt(fpool.length)] || FOOD_ITEMS[0];
+      }
       const prevFood = player.roomFood[item.id] || 0;
       const qty = bonusMultiplier > 1 ? 2 : 1; // Lucky x2 grants bonus duplicate!
       player.roomFood[item.id] = prevFood + qty;
@@ -5102,13 +5559,24 @@
     const STARTER_OUTFIT_META = [
       { id: 'school', name: 'Đi học' },
       { id: 'casual', name: 'Đi chơi' },
+      { id: 'sport',  name: 'Thể thao' },
+      { id: 'street', name: 'Đường phố' },
+      { id: 'knight', name: 'Hiệp sĩ' },
+      { id: 'gamer',  name: 'Năng động' },
       { id: 'sleep',  name: 'Đồ ngủ' },
       { id: 'event',  name: 'Sự kiện' },
       { id: 'santa',  name: 'Noel' },
       { id: 'candy',  name: 'Kẹo' }
     ];
-    const HAIR_STYLE_LABELS = { bob: 'Bob', long: 'Dài', pigtails: '2 Chùm', short: 'Ngắn', curly: 'Xoăn', bun: 'Búi' };
-    const FACE_LABELS = { happy: 'Cười', sparkle: 'Sao', wink: 'Nháy', cat: 'Mèo', cool: 'Kính' };
+    const HAIR_STYLE_LABELS = {
+      short: 'Ngắn', spiky: 'Dựng', undercut: 'Undercut', sidepart: 'Rẽ 7/3',
+      mullet: 'Mullet', cap_hair: 'Mũ Cap', curly: 'Xoăn', bob: 'Bob',
+      long: 'Dài', pigtails: '2 Chùm', bun: 'Búi'
+    };
+    const FACE_LABELS = {
+      happy: 'Cười', grin: 'Nhe răng', confident: 'Ngầu', cool: 'Kính',
+      sparkle: 'Sao', wink: 'Nháy', cat: 'Mèo', sleepy: 'Ngái ngủ'
+    };
 
     function enableDragScroll(el) {
       if (!el || el.dataset.dragBound) return;
@@ -5160,8 +5628,12 @@
       gStrip.innerHTML = gOpts.map(g => `
         <button type="button" data-ed-gender="${g.id}" title="${g.tip}" class="w-8 h-8 rounded-xl border-2 text-sm flex items-center justify-center cursor-pointer transition ${editorDraft.gender === g.id ? 'bg-red-600 border-amber-400 shadow scale-105' : 'bg-white border-amber-200 hover:bg-amber-100'}">${g.ico}</button>`).join('');
 
+      const orderedHair = av.gender === 'boy'
+        ? ['short', 'spiky', 'undercut', 'sidepart', 'mullet', 'cap_hair', 'curly', 'bob', 'long', 'pigtails', 'bun']
+        : ['bob', 'long', 'pigtails', 'bun', 'curly', 'sidepart', 'mullet', 'cap_hair', 'short', 'spiky', 'undercut'];
+
       const hStrip = document.getElementById('edHairStyleStrip');
-      hStrip.innerHTML = HAIR_STYLES.map(hs => {
+      hStrip.innerHTML = orderedHair.map(hs => {
         const active = editorDraft.hairStyle === hs;
         const mini = renderAvatarSvg({ ...av, hairStyle: hs, outfit: 'school' }, 40, null);
         return `<button type="button" data-ed-hair="${hs}" title="${HAIR_STYLE_LABELS[hs]}" class="shrink-0 w-14 rounded-xl p-1 border-2 flex flex-col items-center cursor-pointer transition ${active ? 'bg-emerald-100 border-emerald-600 ring-2 ring-amber-300' : 'bg-white border-amber-200 hover:bg-amber-100'}">
@@ -5193,12 +5665,20 @@
       oGrid.innerHTML = STARTER_OUTFIT_META.map(o => {
         const active = curOutfit === o.id;
         return `<button type="button" data-ed-outfit="${o.id}" title="${o.name}" class="rounded-xl p-1 border-2 flex flex-col items-center justify-center cursor-pointer transition hover:scale-105 ${active ? 'bg-emerald-100 border-emerald-600 ring-2 ring-amber-300' : 'bg-white border-amber-200 hover:bg-amber-100'}">
-          ${renderOutfitIconSvg(o.id, 32)}
-          <span class="text-[9px] font-bold text-red-950 leading-none mt-0.5">${o.name}</span>
+          ${renderOutfitIconSvg(o.id, 30, av.gender)}
+          <span class="text-[9px] font-bold text-red-950 leading-none mt-0.5 truncate max-w-full">${o.name}</span>
         </button>`;
       }).join('');
 
-      gStrip.querySelectorAll('[data-ed-gender]').forEach(b => b.addEventListener('click', () => { editorDraft.gender = b.dataset.edGender; editorDirty = true; updateAvatarEditorPreview(); }));
+      gStrip.querySelectorAll('[data-ed-gender]').forEach(b => b.addEventListener('click', () => {
+        const nextG = b.dataset.edGender;
+        editorDraft.gender = nextG;
+        if (nextG === 'boy' && ['pigtails', 'bun', 'long'].includes(editorDraft.hairStyle)) {
+          editorDraft.hairStyle = 'spiky';
+        }
+        editorDirty = true;
+        updateAvatarEditorPreview();
+      }));
       hStrip.querySelectorAll('[data-ed-hair]').forEach(b => b.addEventListener('click', () => { if (hStrip.dataset.wasDragged === '1') return; editorDraft.hairStyle = b.dataset.edHair; editorDirty = true; updateAvatarEditorPreview(); }));
       cStrip.querySelectorAll('[data-ed-color]').forEach(b => b.addEventListener('click', () => { if (cStrip.dataset.wasDragged === '1') return; editorDraft.hairColor = b.dataset.edColor; editorDirty = true; updateAvatarEditorPreview(); }));
       fStrip.querySelectorAll('[data-ed-face]').forEach(b => b.addEventListener('click', () => { if (fStrip.dataset.wasDragged === '1') return; editorDraft.face = b.dataset.edFace; editorDirty = true; updateAvatarEditorPreview(); }));
@@ -5475,8 +5955,493 @@
         : 'Chưa có lượt quay nào để hoàn tác trong phiên này.';
     }
 
+    /* =========================================================================
+       12B. ADMIN HOST CONTROL CENTER (PIN 431 — RIÊNG BIỆT VỚI 21 EM)
+       ========================================================================= */
+    function openAdminPinGate(onSuccess = null) {
+      pendingAdminCallback = onSuccess;
+      if (isAdminUnlocked) {
+        if (onSuccess) onSuccess();
+        else openAdminModal();
+        return;
+      }
+      const m = document.getElementById('adminPinModal');
+      const inp = document.getElementById('adminPinInput');
+      const err = document.getElementById('adminPinError');
+      if (inp) inp.value = '';
+      if (err) err.classList.add('hidden');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      if (inp) setTimeout(() => inp.focus(), 60);
+    }
+
+    function submitAdminPin() {
+      const inp = document.getElementById('adminPinInput');
+      const err = document.getElementById('adminPinError');
+      const entered = (inp ? inp.value : '').trim();
+      const expected = (state.adminSettings && state.adminSettings.pin) || '431';
+      if (entered === expected) {
+        isAdminUnlocked = true;
+        document.getElementById('adminPinModal').classList.add('hidden');
+        document.getElementById('adminPinModal').classList.remove('flex');
+        Sound.rareSparkle();
+        const cb = pendingAdminCallback;
+        pendingAdminCallback = null;
+        if (cb) cb();
+        else openAdminModal();
+      } else {
+        if (err) err.classList.remove('hidden');
+        Sound.thiefSneak();
+        if (inp) { inp.value = ''; inp.focus(); }
+      }
+    }
+
+    function openAdminModal(tab = 'give', studentId = null) {
+      if (!isAdminUnlocked) { openAdminPinGate(() => openAdminModal(tab, studentId)); return; }
+      currentAdminTab = tab;
+      if (studentId) adminSelectedPlayerId = studentId;
+      if (!adminSelectedPlayerId || !state.players.some(p => p.id === adminSelectedPlayerId)) {
+        adminSelectedPlayerId = state.activePlayerId;
+      }
+      document.getElementById('adminModal').classList.remove('hidden');
+      document.getElementById('adminModal').classList.add('flex');
+      renderAdminModal();
+    }
+
+    function getAdminTargetPlayer() {
+      let p = state.players.find(x => x.id === adminSelectedPlayerId);
+      if (!p) { p = getActivePlayer(); adminSelectedPlayerId = p.id; }
+      return p;
+    }
+
+    function renderAdminModal() {
+      const tabs = ['give', 'queue', 'roster', 'settings'];
+      tabs.forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        const btn = document.getElementById('adminTabBtn' + cap);
+        const pane = document.getElementById('adminTab' + cap);
+        if (btn) btn.classList.toggle('active', currentAdminTab === t);
+        if (pane) pane.classList.toggle('hidden', currentAdminTab !== t);
+      });
+
+      if (currentAdminTab === 'give') renderAdminGiveTab();
+      else if (currentAdminTab === 'queue') renderAdminQueueTab();
+      else if (currentAdminTab === 'roster') renderAdminRosterTab();
+      else renderAdminSettingsTab();
+    }
+
+    function renderAdminGiveTab() {
+      const searchVal = normSearch(document.getElementById('adminStudentSearch').value);
+      const sel = document.getElementById('adminStudentSelect');
+      const filtered = state.players.map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => !searchVal || normSearch(p.name).includes(searchVal));
+
+      if (filtered.length > 0 && !filtered.some(({ p }) => p.id === adminSelectedPlayerId)) {
+        adminSelectedPlayerId = filtered[0].p.id;
+      }
+      sel.innerHTML = filtered.length > 0
+        ? filtered.map(({ p, idx }) => `<option value="${p.id}" ${p.id === adminSelectedPlayerId ? 'selected' : ''}>#${idx + 1} ${escapeHtmlAttr(p.name)} (${countObjTotal(p.roomFood)} đồ ăn • ${countObjTotal(p.wardrobe)} đồ web)</option>`).join('')
+        : `<option value="">Không tìm thấy bé nào...</option>`;
+
+      const player = getAdminTargetPlayer();
+      const foodCnt = countObjTotal(player.roomFood);
+      const webCnt = countObjTotal(player.wardrobe);
+      const cardCnt = (player.powerCards || []).length;
+      document.getElementById('adminSelectedSummary').textContent = `🍬 ${foodCnt} đồ ăn • 👗 ${webCnt} BST • 🃏 ${cardCnt} thẻ`;
+
+      const cards = [];
+      if (adminCatFilter === 'all' || adminCatFilter === 'FOOD') {
+        FOOD_ITEMS.forEach(it => {
+          const qty = player.roomFood[it.id] || 0;
+          const t = TIERS[it.tier];
+          cards.push(`
+            <div class="rounded-2xl p-2 border ${qty > 0 ? 'bg-white border-emerald-400 shadow-sm' : 'bg-white/75 border-amber-200'} flex items-center gap-2">
+              <div class="shrink-0">${renderFoodArtSvg(it.art, 38)}</div>
+              <div class="flex-1 min-w-0">
+                <div class="text-[11px] font-bold text-red-950 truncate">${it.name}</div>
+                <div class="text-[10px] font-semibold text-amber-800">${t.emoji} Đang có: <b class="text-emerald-700">${qty}</b></div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-adm-act="food" data-adm-id="${it.id}" data-adm-delta="-1" class="w-6 h-6 rounded-full bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold cursor-pointer">−</button>
+                <button type="button" data-adm-act="food" data-adm-id="${it.id}" data-adm-delta="1" class="w-6 h-6 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">+</button>
+                <button type="button" data-adm-act="food" data-adm-id="${it.id}" data-adm-delta="5" class="px-1.5 h-6 rounded-full bg-amber-200 hover:bg-amber-300 text-amber-950 text-[10px] font-bold cursor-pointer">+5</button>
+              </div>
+            </div>`);
+        });
+      }
+      if (adminCatFilter === 'all' || adminCatFilter === 'COL') {
+        const theme = getActiveMonthlyTheme();
+        theme.items.forEach(it => {
+          const full = ALL_COL_ITEMS[it.id];
+          const qty = player.wardrobe[it.id] || 0;
+          const sl = SLOT_LABELS[it.slot];
+          cards.push(`
+            <div class="rounded-2xl p-2 border ${qty > 0 ? 'bg-purple-50/70 border-purple-400 shadow-sm' : 'bg-white/75 border-amber-200'} flex items-center gap-2">
+              <div class="shrink-0">${renderCollectionItemSvg(full, 38)}</div>
+              <div class="flex-1 min-w-0">
+                <div class="text-[11px] font-bold text-purple-950 truncate">${it.name}</div>
+                <div class="text-[10px] font-semibold text-purple-800">${sl.emoji} ${full.monthCode} • Có: <b>${qty}</b></div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-adm-act="col" data-adm-id="${it.id}" data-adm-delta="-1" class="w-6 h-6 rounded-full bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold cursor-pointer">−</button>
+                <button type="button" data-adm-act="col" data-adm-id="${it.id}" data-adm-delta="1" class="w-6 h-6 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold cursor-pointer">+</button>
+              </div>
+            </div>`);
+        });
+      }
+      if (adminCatFilter === 'all' || adminCatFilter === 'CARD') {
+        ['LUCKY_2X', 'POLICE', 'SWAP', 'THIEF_CARD'].forEach(ct => {
+          const t = TIERS[ct];
+          const qty = player.powerCards.filter(c => c.type === ct).length;
+          cards.push(`
+            <div class="rounded-2xl p-2 border ${qty > 0 ? 'bg-sky-50 border-sky-400 shadow-sm' : 'bg-white/75 border-amber-200'} flex items-center gap-2">
+              <div class="shrink-0">${renderCardArtSvg(ct, 38)}</div>
+              <div class="flex-1 min-w-0">
+                <div class="text-[11px] font-bold text-sky-950 truncate">${t.name}</div>
+                <div class="text-[10px] font-semibold text-sky-800">Trong ví: <b>${qty} thẻ</b></div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-adm-act="card" data-adm-id="${ct}" data-adm-delta="-1" class="w-6 h-6 rounded-full bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold cursor-pointer">−</button>
+                <button type="button" data-adm-act="card" data-adm-id="${ct}" data-adm-delta="1" class="w-6 h-6 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">+</button>
+              </div>
+            </div>`);
+        });
+      }
+
+      const grid = document.getElementById('adminItemsGrid');
+      grid.innerHTML = cards.join('');
+      grid.querySelectorAll('[data-adm-act]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.admAct;
+          const id = btn.dataset.admId;
+          const delta = Number(btn.dataset.admDelta) || 0;
+          const target = getAdminTargetPlayer();
+          if (act === 'food') {
+            const next = Math.max(0, (target.roomFood[id] || 0) + delta);
+            if (next === 0) delete target.roomFood[id];
+            else target.roomFood[id] = next;
+          } else if (act === 'col') {
+            const next = Math.max(0, (target.wardrobe[id] || 0) + delta);
+            if (next === 0) {
+              delete target.wardrobe[id];
+              target.roomDecor = target.roomDecor.filter(x => x !== id);
+              Object.keys(target.equipped).forEach(sl => { if (target.equipped[sl] === id) target.equipped[sl] = null; });
+            } else {
+              target.wardrobe[id] = next;
+            }
+          } else if (act === 'card') {
+            if (delta > 0) target.powerCards.push(makePowerCard(id));
+            else {
+              const i = target.powerCards.findIndex(c => c.type === id);
+              if (i >= 0) target.powerCards.splice(i, 1);
+            }
+          }
+          saveState(); renderAllUI(); renderAdminGiveTab();
+          Sound.bell(delta > 0 ? 1046.5 : 523.2);
+        });
+      });
+
+      const claimedEntries = Object.entries(player.claimedFood || {}).filter(([, q]) => q > 0);
+      const claimBox = document.getElementById('adminClaimedRecoveryBox');
+      const claimList = document.getElementById('adminClaimedList');
+      claimBox.classList.toggle('hidden', claimedEntries.length === 0);
+      claimList.innerHTML = claimedEntries.map(([fid, qty]) => {
+        const it = FOOD_ITEMS.find(x => x.id === fid);
+        const label = it ? `${TIERS[it.tier].emoji} ${it.name}` : fid;
+        return `<button type="button" data-adm-unclaim="${fid}" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white hover:bg-amber-100 border border-emerald-300 text-emerald-950 cursor-pointer">↩️ ${label} (×${qty})</button>`;
+      }).join('');
+      claimList.querySelectorAll('[data-adm-unclaim]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const fid = btn.dataset.admUnclaim;
+          const target = getAdminTargetPlayer();
+          const qty = target.claimedFood[fid] || 0;
+          if (qty > 0) {
+            target.roomFood[fid] = (target.roomFood[fid] || 0) + qty;
+            delete target.claimedFood[fid];
+            saveState(); renderAllUI(); renderAdminGiveTab();
+            Sound.bell(987.7);
+            showStageToast(`↩️ Đã hoàn lại ${qty} món về phòng cho ${target.name}!`);
+          }
+        });
+      });
+    }
+
+    function renderAdminQueueTab() {
+      const stuSel = document.getElementById('adminQueueStudentSelect');
+      stuSel.innerHTML = state.players.map((p, idx) =>
+        `<option value="${p.id}" ${p.id === adminSelectedPlayerId ? 'selected' : ''}>#${idx + 1} ${escapeHtmlAttr(p.name)}${(p.queuedPrizes && p.queuedPrizes.length) ? ` (🎯 ${p.queuedPrizes.length})` : ''}</option>`
+      ).join('');
+
+      const prizeSel = document.getElementById('adminQueuePrizeSelect');
+      const theme = getActiveMonthlyTheme();
+      const optGroups = [
+        `<optgroup label="🍬 Đồ Ăn Noel (Kem 1/1000, Bánh, Trà Sữa...)">
+          ${FOOD_ITEMS.map(it => `<option value="FOOD|${it.id}|${it.tier}">${TIERS[it.tier].emoji} ${escapeHtmlAttr(it.name)}</option>`).join('')}
+        </optgroup>`,
+        `<optgroup label="👗 Đồ Web ${theme.badge}">
+          ${theme.items.map(it => `<option value="COL|${it.id}|${it.rarity}">${TIERS[it.rarity].emoji} ${escapeHtmlAttr(it.name)}</option>`).join('')}
+        </optgroup>`,
+        `<optgroup label="🃏 Thẻ Quyền Năng">
+          <option value="CARD|LUCKY_2X|LUCKY_2X">🍀 Thẻ May Mắn ×2 Quà</option>
+          <option value="CARD|POLICE|POLICE">🚓 Thẻ Gọi 113</option>
+          <option value="CARD|SWAP|SWAP">🔀 Thẻ Hoán Đổi Quà</option>
+          <option value="CARD|THIEF_CARD|THIEF_CARD">🥷 Thẻ Trộm Quà</option>
+        </optgroup>`
+      ];
+      prizeSel.innerHTML = optGroups.join('');
+
+      const listEl = document.getElementById('adminQueueList');
+      const allQueued = [];
+      state.players.forEach((p, pIdx) => {
+        (p.queuedPrizes || []).forEach((q, qIdx) => {
+          let label = q.id;
+          if (q.kind === 'FOOD') {
+            const it = FOOD_ITEMS.find(x => x.id === q.id);
+            if (it) label = `${TIERS[it.tier].emoji} ${it.name}`;
+          } else if (q.kind === 'COL') {
+            const it = ALL_COL_ITEMS[q.id];
+            if (it) label = `${TIERS[it.rarity].emoji} ${it.name}`;
+          } else if (q.kind === 'CARD' && TIERS[q.tier]) {
+            label = `${TIERS[q.tier].emoji} ${TIERS[q.tier].name}`;
+          }
+          allQueued.push({ p, pIdx, qIdx, label });
+        });
+      });
+
+      if (allQueued.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-5 text-xs font-semibold text-amber-800 bg-white/80 rounded-2xl border border-amber-200">Chưa đặt trước phần thưởng nào — tất cả 21 bé đang quay hoàn toàn ngẫu nhiên theo bảng 1000/1000!</div>`;
+      } else {
+        listEl.innerHTML = allQueued.map(row => `
+          <div class="flex items-center justify-between gap-2 bg-white rounded-2xl px-3 py-2 border border-purple-200">
+            <div class="min-w-0">
+              <span class="text-xs font-bold text-red-950">#${row.pIdx + 1} ${escapeHtmlAttr(row.p.name)}</span>
+              <span class="text-xs font-semibold text-purple-900 ml-1.5">→ Lượt #${row.qIdx + 1}: <b>${row.label}</b></span>
+            </div>
+            <button type="button" data-adm-delq-pid="${row.p.id}" data-adm-delq-idx="${row.qIdx}" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-100 hover:bg-red-200 text-red-700 cursor-pointer shrink-0">✕ Hủy</button>
+          </div>`).join('');
+        listEl.querySelectorAll('[data-adm-delq-pid]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = state.players.find(x => x.id === btn.dataset.admDelqPid);
+            const idx = Number(btn.dataset.admDelqIdx);
+            if (p && Array.isArray(p.queuedPrizes)) {
+              p.queuedPrizes.splice(idx, 1);
+              saveState(); renderAdminQueueTab();
+            }
+          });
+        });
+      }
+    }
+
+    function renderAdminRosterTab() {
+      document.getElementById('adminRosterCount').textContent = state.players.length;
+      const tbl = document.getElementById('adminRosterTable');
+      tbl.innerHTML = state.players.map((p, idx) => {
+        const totalGift = countObjTotal(p.roomFood);
+        const totalClaimed = countObjTotal(p.claimedFood);
+        const webCnt = countObjTotal(p.wardrobe);
+        const cardCnt = (p.powerCards || []).length;
+        const qCnt = (p.queuedPrizes || []).length;
+        return `
+          <div class="flex items-center justify-between gap-2 bg-white rounded-2xl px-2.5 py-1.5 border border-amber-200 text-xs flex-wrap">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-red-900">#${idx + 1}</span>
+              <span class="font-bold text-red-950 truncate max-w-[130px]">${escapeHtmlAttr(p.name)}</span>
+              <span class="text-[10px] font-semibold text-emerald-800">🍬 ${totalGift} (nhận ${totalClaimed}) • 👗 ${webCnt} • 🃏 ${cardCnt}${qCnt ? ` • 🎯 ${qCnt}` : ''}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-adm-jump-give="${p.id}" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-900 cursor-pointer">🎁 Sửa quà</button>
+              <button type="button" data-adm-jump-queue="${p.id}" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-900 cursor-pointer">🎯 Đặt Gacha</button>
+            </div>
+          </div>`;
+      }).join('');
+      tbl.querySelectorAll('[data-adm-jump-give]').forEach(b => b.addEventListener('click', () => {
+        adminSelectedPlayerId = b.dataset.admJumpGive;
+        currentAdminTab = 'give';
+        renderAdminModal();
+      }));
+      tbl.querySelectorAll('[data-adm-jump-queue]').forEach(b => b.addEventListener('click', () => {
+        adminSelectedPlayerId = b.dataset.admJumpQueue;
+        currentAdminTab = 'queue';
+        renderAdminModal();
+      }));
+    }
+
+    function renderAdminSettingsTab() {
+      const grid = document.getElementById('adminStockGrid');
+      grid.innerHTML = STOCK_TIERS.map(tid => {
+        const t = TIERS[tid];
+        const rem = state.stock[tid] ? state.stock[tid].remaining : 0;
+        return `
+          <div class="rounded-2xl p-2 bg-white border border-emerald-200 text-center space-y-1">
+            <div class="text-base">${t.emoji}</div>
+            <div class="text-[11px] font-bold text-red-950 truncate">${t.name}</div>
+            <div class="text-xs font-bold ${rem > 0 ? 'text-emerald-700' : 'text-red-600'} tabular-nums">${rem} / ${t.maxStock}</div>
+            <div class="flex items-center justify-center gap-1">
+              <button type="button" data-adm-stk="${tid}" data-adm-sd="-1" class="w-6 h-6 rounded-full bg-red-100 hover:bg-red-200 text-red-700 font-bold text-xs cursor-pointer">−</button>
+              <button type="button" data-adm-stk="${tid}" data-adm-sd="1" class="w-6 h-6 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer">+</button>
+            </div>
+          </div>`;
+      }).join('');
+      grid.querySelectorAll('[data-adm-stk]').forEach(b => {
+        b.addEventListener('click', () => {
+          const tid = b.dataset.admStk;
+          const d = Number(b.dataset.admSd) || 0;
+          const cur = state.stock[tid].remaining;
+          state.stock[tid].remaining = Math.max(0, cur + d);
+          state.stock[tid].depletedDay = state.stock[tid].remaining === 0 ? state.dayKey : null;
+          saveState(); renderAllUI(); renderAdminSettingsTab();
+          Sound.bell(880);
+        });
+      });
+
+      document.getElementById('adminLockResetToggle').checked = !!(state.adminSettings && state.adminSettings.lockReset);
+      document.getElementById('adminNewPinInput').value = (state.adminSettings && state.adminSettings.pin) || '431';
+    }
+
+    function applyBulkStudentNames(replaceMode) {
+      const raw = document.getElementById('adminBulkNamesInput').value || '';
+      const names = raw.split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, MAX_PLAYERS);
+      if (names.length === 0) {
+        showStageToast('⚠️ Hãy nhập ít nhất 1 tên bé (mỗi dòng 1 em)!');
+        return;
+      }
+      if (replaceMode) {
+        state.players = names.map((nm, i) => makePlayer(i, nm.slice(0, 20), DEMO_PLAYERS_21[i] || {}));
+        state.activePlayerId = state.players[0].id;
+        adminSelectedPlayerId = state.players[0].id;
+      } else {
+        for (const nm of names) {
+          if (state.players.length >= MAX_PLAYERS) break;
+          const idx = state.players.length;
+          state.players.push(makePlayer(idx, nm.slice(0, 20), DEMO_PLAYERS_21[idx] || {}));
+        }
+      }
+      document.getElementById('adminBulkNamesInput').value = '';
+      saveState(); renderAllUI(); renderAdminRosterTab();
+      Sound.rareSparkle();
+      showStageToast(`👥 Đã cập nhật danh sách (${state.players.length}/21 em)!`);
+    }
+
+    /* =========================================================================
+       12C. MULTI-GAME HUB SWITCHER (1 WEB — NHIỀU TRÒ LIÊN KẾT!)
+       ========================================================================= */
+    const HUB_GAMES_STORAGE_KEY = 'lechi_game_hub_links_v1';
+    const CURRENT_HUB_GAME_ID = 'noel_21';
+    const BUILTIN_HUB_GAMES = [
+      {
+        id: 'noel_21',
+        emoji: '🎄',
+        name: 'Gachapon Noel — Bản 21 Em',
+        desc: 'Phong cách Noel Đỏ – Xanh • Kem 1, Bánh 5, Trà Sữa 6, Trái Cây 10 • Admin 431',
+        path: './index.html',
+        badge: '21 EM',
+        cardCls: 'from-red-50 via-amber-50 to-emerald-50 border-red-300'
+      },
+      {
+        id: 'noel_50',
+        emoji: '🍪✨',
+        name: 'Tiệm Bánh Gừng Caramel — Bản 50 Em',
+        desc: 'Kim tuyến lấp lánh • Trái Tim To Bự, Sổ, Bút, Túi Mù, Sticker +1/+2 • Admin 431',
+        path: './50em.html',
+        badge: '50 EM',
+        cardCls: 'from-amber-50 via-yellow-50 to-orange-50 border-amber-400'
+      }
+    ];
+
+    function loadCustomHubGames() {
+      try {
+        const raw = localStorage.getItem(HUB_GAMES_STORAGE_KEY);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr.filter(x => x && x.name && x.path) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveCustomHubGames(list) {
+      try { localStorage.setItem(HUB_GAMES_STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
+    }
+
+    function normalizeHubPath(raw) {
+      const s = (raw || '').trim();
+      if (!s) return '';
+      if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(s)) return s;
+      return './' + s;
+    }
+
+    function openGamesHubModal() {
+      renderGamesHubModal();
+      const m = document.getElementById('gamesHubModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function renderGamesHubModal() {
+      const builtinBox = document.getElementById('builtinGamesHubList');
+      if (builtinBox) {
+        builtinBox.innerHTML = BUILTIN_HUB_GAMES.map(g => {
+          const isCurrent = g.id === CURRENT_HUB_GAME_ID;
+          const actionHtml = isCurrent
+            ? `<span class="shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-600 text-white shadow">✅ Đang mở</span>`
+            : `<a href="${escapeHtmlAttr(g.path)}" data-hub-nav="1" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-gradient-to-r from-red-600 to-amber-500 hover:brightness-110 text-white shadow transition">👉 Mở trò này</a>`;
+          return `
+            <div class="rounded-2xl p-3 bg-gradient-to-r ${g.cardCls} border-2 flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-white/95 border border-amber-300 flex items-center justify-center text-xl shrink-0 shadow-sm">${g.emoji}</div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs sm:text-sm font-bold text-red-950 truncate">${escapeHtmlAttr(g.name)}</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-200 text-red-950">${g.badge}</span>
+                  </div>
+                  <div class="text-[11px] text-amber-950/85 leading-snug mt-0.5">${escapeHtmlAttr(g.desc)}</div>
+                </div>
+              </div>
+              ${actionHtml}
+            </div>`;
+        }).join('');
+      }
+
+      const customBox = document.getElementById('customGamesHubList');
+      const customList = loadCustomHubGames();
+      if (customBox) {
+        if (customList.length === 0) {
+          customBox.innerHTML = `<div class="text-center py-2.5 text-[11px] font-semibold text-amber-800 bg-white/75 rounded-2xl border border-dashed border-amber-300">Chưa gắn thêm trò thứ 3 nào — bạn có thể thêm link hoặc tên file <code>.html</code> ngay bên dưới!</div>`;
+        } else {
+          customBox.innerHTML = customList.map((g, idx) => `
+            <div class="rounded-2xl p-2.5 bg-white border-2 border-sky-200 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-lg shrink-0">${escapeHtmlAttr(g.emoji || '🎮')}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-900 truncate">${escapeHtmlAttr(g.name)}</div>
+                  <div class="text-[10px] font-mono text-sky-700 truncate">${escapeHtmlAttr(g.path)}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="${escapeHtmlAttr(g.path)}" data-hub-nav="1" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-600 hover:bg-sky-500 text-white shadow">👉 Mở</a>
+                <button type="button" data-hub-del="${idx}" title="Xóa khỏi menu" class="w-7 h-7 rounded-full bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold cursor-pointer">🗑️</button>
+              </div>
+            </div>`).join('');
+          customBox.querySelectorAll('[data-hub-del]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const i = Number(btn.dataset.hubDel);
+              const arr = loadCustomHubGames();
+              arr.splice(i, 1);
+              saveCustomHubGames(arr);
+              renderGamesHubModal();
+              showStageToast('🗑️ Đã gỡ trò khỏi menu liên kết.');
+            });
+          });
+        }
+      }
+
+      document.querySelectorAll('#gamesHubModal [data-hub-nav]').forEach(a => {
+        a.addEventListener('click', () => flushSaveNow(true));
+      });
+    }
+
     function closeAllModals() {
-      ['revealModal', 'roomModal', 'playersModal', 'infoModal', 'resetModal', 'cloudModal'].forEach(id => {
+      ['revealModal', 'roomModal', 'playersModal', 'infoModal', 'resetModal', 'cloudModal', 'adminPinModal', 'adminModal', 'gamesHubModal'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.classList.add('hidden');
@@ -5516,10 +6481,120 @@
       document.getElementById('btnOpenInfo').addEventListener('click', openInfoModal);
       document.getElementById('btnMonthBadge').addEventListener('click', openInfoModal);
       document.getElementById('btnMonthBadgeMobile').addEventListener('click', openInfoModal);
+      document.getElementById('btnOpenGamesHub').addEventListener('click', openGamesHubModal);
+      document.getElementById('btnOpenAdmin').addEventListener('click', () => openAdminPinGate(null));
       document.getElementById('btnOpenCloud').addEventListener('click', openCloudModal);
       document.getElementById('btnOpenReset').addEventListener('click', openResetModal);
       document.getElementById('soundToggle').addEventListener('click', () => {
         state.soundOn = !state.soundOn; saveState(); renderAllUI();
+      });
+
+      // Multi-Game Hub Modal Events
+      document.getElementById('btnCloseGamesHub').addEventListener('click', closeAllModals);
+      document.getElementById('btnAddCustomGame').addEventListener('click', () => {
+        const emoji = (document.getElementById('hubAddEmoji').value || '🎲').trim().slice(0, 4) || '🎲';
+        const name = (document.getElementById('hubAddName').value || '').trim().slice(0, 48);
+        const path = normalizeHubPath(document.getElementById('hubAddPath').value);
+        if (!name || !path) {
+          showStageToast('⚠️ Hãy nhập tên trò chơi và tên file (vd: ./tro3.html) nhé!');
+          return;
+        }
+        const list = loadCustomHubGames();
+        list.push({ emoji, name, path });
+        saveCustomHubGames(list);
+        document.getElementById('hubAddName').value = '';
+        document.getElementById('hubAddPath').value = '';
+        renderGamesHubModal();
+        Sound.bell(1046.5);
+        showStageToast(`🎮 Đã gắn "${name}" vào menu chung của web!`);
+      });
+
+      // Admin PIN Gate (PIN 431) & Admin Host Dashboard Events
+      document.getElementById('btnCloseAdminPin').addEventListener('click', closeAllModals);
+      document.getElementById('btnSubmitAdminPin').addEventListener('click', submitAdminPin);
+      document.getElementById('adminPinInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') submitAdminPin();
+      });
+      document.querySelectorAll('[data-pin-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById('adminPinInput');
+          const key = btn.dataset.pinKey;
+          document.getElementById('adminPinError').classList.add('hidden');
+          if (key === 'back') inp.value = inp.value.slice(0, -1);
+          else if (inp.value.length < 6) inp.value += key;
+          Sound.bell(784);
+        });
+      });
+      document.getElementById('btnCloseAdmin').addEventListener('click', closeAllModals);
+      document.getElementById('btnLockAdmin').addEventListener('click', () => {
+        isAdminUnlocked = false;
+        closeAllModals();
+        showStageToast('🔒 Đã khóa chế độ Admin Chủ Phòng!');
+      });
+      document.getElementById('adminTabBtnGive').addEventListener('click', () => { currentAdminTab = 'give'; renderAdminModal(); });
+      document.getElementById('adminTabBtnQueue').addEventListener('click', () => { currentAdminTab = 'queue'; renderAdminModal(); });
+      document.getElementById('adminTabBtnRoster').addEventListener('click', () => { currentAdminTab = 'roster'; renderAdminModal(); });
+      document.getElementById('adminTabBtnSettings').addEventListener('click', () => { currentAdminTab = 'settings'; renderAdminModal(); });
+      document.getElementById('adminStudentSearch').addEventListener('input', renderAdminGiveTab);
+      document.getElementById('adminStudentSelect').addEventListener('change', e => {
+        adminSelectedPlayerId = e.target.value;
+        renderAdminGiveTab();
+      });
+      document.querySelectorAll('.admin-cat-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          adminCatFilter = btn.dataset.adminCat;
+          document.querySelectorAll('.admin-cat-chip').forEach(x => x.classList.toggle('active', x === btn));
+          renderAdminGiveTab();
+        });
+      });
+      document.getElementById('adminQueueStudentSelect').addEventListener('change', e => {
+        adminSelectedPlayerId = e.target.value;
+      });
+      document.getElementById('btnAddQueuedPrize').addEventListener('click', () => {
+        const pid = document.getElementById('adminQueueStudentSelect').value;
+        const val = document.getElementById('adminQueuePrizeSelect').value;
+        const p = state.players.find(x => x.id === pid);
+        if (!p || !val) return;
+        const [kind, id, tier] = val.split('|');
+        if (!Array.isArray(p.queuedPrizes)) p.queuedPrizes = [];
+        p.queuedPrizes.push({ kind, id, tier });
+        saveState(); renderAdminQueueTab();
+        Sound.bell(1174.6);
+        showStageToast(`🎯 Đã đặt trước phần thưởng lượt quay kế tiếp cho ${p.name}!`);
+      });
+      document.getElementById('btnAdminBulkAppend').addEventListener('click', () => applyBulkStudentNames(false));
+      document.getElementById('btnAdminBulkReplace').addEventListener('click', () => applyBulkStudentNames(true));
+      document.getElementById('btnAdminFill21').addEventListener('click', () => {
+        while (state.players.length < MAX_PLAYERS) {
+          const i = state.players.length;
+          const preset = DEMO_PLAYERS_21[i] || {};
+          state.players.push(makePlayer(i, preset.name || `Bé ${i + 1}`, preset));
+        }
+        saveState(); renderAllUI(); renderAdminRosterTab();
+        Sound.rareSparkle();
+        showStageToast('👥 Đã tạo đủ 21 bé mẫu!');
+      });
+      document.getElementById('btnAdminRefillAllStock').addEventListener('click', () => {
+        state.stock = createFreshStock();
+        saveState(); renderAllUI(); renderAdminSettingsTab();
+        Sound.bell(1046.5);
+        showStageToast('🔄 Đã nạp đầy lại toàn bộ kho đồ ăn hôm nay!');
+      });
+      document.getElementById('adminLockResetToggle').addEventListener('change', e => {
+        state.adminSettings.lockReset = !!e.target.checked;
+        saveState();
+        showStageToast(state.adminSettings.lockReset ? '🔒 Đã bật khóa bảo vệ nút Reset toàn bộ!' : '🔓 Đã tắt khóa nút Reset toàn bộ.');
+      });
+      document.getElementById('btnAdminSavePin').addEventListener('click', () => {
+        const np = (document.getElementById('adminNewPinInput').value || '').trim();
+        if (!/^\d{3,6}$/.test(np)) {
+          showStageToast('⚠️ Mã PIN cần từ 3 đến 6 chữ số (vd: 431)!');
+          return;
+        }
+        state.adminSettings.pin = np;
+        saveState();
+        Sound.bell(1046.5);
+        showStageToast(`🔐 Đã lưu mã PIN Admin mới: ${np}!`);
       });
 
       // Cloud Auto-Sync & Standalone Web Modal Events
@@ -5693,9 +6768,11 @@
         if (edInput) { edInput.focus(); edInput.select(); }
       });
       document.getElementById('btnRandomAvatar').addEventListener('click', () => {
+        const g = editorDraft.gender || GENDERS[secureRandomInt(GENDERS.length)];
+        const hairPool = g === 'boy' ? BOY_HAIR_STYLES : HAIR_STYLES;
         editorDraft = {
-          gender: GENDERS[secureRandomInt(GENDERS.length)],
-          hairStyle: HAIR_STYLES[secureRandomInt(HAIR_STYLES.length)],
+          gender: g,
+          hairStyle: hairPool[secureRandomInt(hairPool.length)],
           hairColor: HAIR_COLORS[secureRandomInt(HAIR_COLORS.length)],
           face: FACES[secureRandomInt(FACES.length)],
           outfit: OUTFITS[secureRandomInt(OUTFITS.length)]
@@ -5753,7 +6830,7 @@
         renderInfoModal();
       });
 
-      // Reset / Undo Modal
+      // Reset / Undo Modal (Respects Admin Lock Reset!)
       document.getElementById('btnCloseReset').addEventListener('click', closeAllModals);
       document.getElementById('btnUndoLast').addEventListener('click', () => {
         if (!lastUndoSnapshot) return;
@@ -5769,10 +6846,21 @@
         showStageToast('🎁 Đã nạp đầy lại kho đồ ăn hôm nay!');
       });
       document.getElementById('btnFullReset').addEventListener('click', () => {
-        state = createEmptyState();
-        lastUndoSnapshot = null;
-        saveState(); renderAllUI(); closeAllModals();
-        showStageToast('🧹 Đã Reset toàn bộ máy Gachapon về ban đầu!');
+        const doReset = () => {
+          const prevAdmin = state.adminSettings ? Object.assign({}, state.adminSettings) : { pin: '431', lockReset: false };
+          state = createEmptyState();
+          state.adminSettings = prevAdmin;
+          lastUndoSnapshot = null;
+          saveState(); renderAllUI(); closeAllModals();
+          showStageToast('🧹 Đã Reset toàn bộ máy Gachapon về ban đầu!');
+        };
+        if (state.adminSettings && state.adminSettings.lockReset && !isAdminUnlocked) {
+          closeAllModals();
+          openAdminPinGate(doReset);
+          showStageToast('🔒 Nút Reset đang được Admin bảo vệ — nhập PIN 431 để xác nhận!');
+          return;
+        }
+        doReset();
       });
 
       // Mobile Screen Rotation & App Switch Auto-Save Protection
